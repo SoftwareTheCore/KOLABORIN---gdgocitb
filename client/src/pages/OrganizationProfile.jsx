@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Logo from '../components/Logo';
 
 const features = [
   {
@@ -57,8 +58,7 @@ export default function OrganizationProfile() {
     <div className="organization-profile-page">
       <header className="organization-profile-header">
         <Link to="/" className="organization-profile-brand" aria-label="Kembali ke beranda KOLABORIN">
-          <span className="material-symbols-outlined" aria-hidden="true">hub</span>
-          <span>KOLABORIN</span>
+          <Logo height={40} variant="horizontal" />
         </Link>
         <nav aria-label="Navigasi akun">
           <Link to="/login" className="organization-profile-login">Masuk</Link>
@@ -95,7 +95,7 @@ export default function OrganizationProfile() {
             <div className="organization-profile-preview-heading">
               <span className="organization-profile-preview-icon material-symbols-outlined" aria-hidden="true">domain</span>
               <div>
-                <span className="organization-profile-preview-kicker">WORKSPACE ORGANISASI</span>
+                <span className="organization-profile-preview-kicker">Workspace organisasi</span>
                 <h2>Semua aktivitas dalam satu tempat</h2>
               </div>
             </div>
@@ -162,9 +162,8 @@ export default function OrganizationProfile() {
       </main>
 
       <footer className="organization-profile-footer">
-        <Link to="/" className="organization-profile-brand">
-          <span className="material-symbols-outlined" aria-hidden="true">hub</span>
-          <span>KOLABORIN</span>
+        <Link to="/" className="organization-profile-brand" aria-label="Kembali ke beranda KOLABORIN">
+          <Logo height={36} variant="horizontal" />
         </Link>
         <span>Platform kolaborasi kampus</span>
       </footer>
