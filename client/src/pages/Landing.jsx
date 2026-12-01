@@ -158,12 +158,13 @@ export default function Landing() {
                 </p>
 
                 <div className="st-hero-actions">
-                  <button type="button" onClick={() => navigate('/login')} className="st-cta-primary">
+                  <Link to="/login" className="st-cta-primary">
                     <span>Mulai Jelajah Kampus</span>
                     <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-                  </button>
-                  <Link to="/register?role=organization" className="st-cta-secondary">
-                    <span>Untuk Organisasi</span>
+                  </Link>
+                  <Link to="/organization-profile" className="st-cta-secondary">
+                    <span className="material-symbols-outlined" aria-hidden="true">domain_verification</span>
+                    <span>Pelajari Fitur Organisasi</span>
                   </Link>
                 </div>
 
@@ -662,6 +663,7 @@ html {
   font-family: inherit;
   border: none;
   cursor: pointer;
+  text-decoration: none;
   transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .st-cta-primary:hover {
@@ -692,6 +694,7 @@ html {
   background-color: #eceff4;
   border-color: rgba(17, 24, 39, 0.2);
 }
+.st-cta-primary:focus-visible,
 .st-cta-secondary:focus-visible,
 .st-pillar-card:focus-visible {
   outline: 3px solid #0068bd;
