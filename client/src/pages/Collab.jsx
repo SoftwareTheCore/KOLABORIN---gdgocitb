@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../auth/AuthContext';
 import api from '../api';
+import { CardSkeletonList } from '../components/LoadingSkeleton';
 
 export default function Collab() {
   const { extra } = useAuth();
@@ -98,7 +99,7 @@ export default function Collab() {
             </p>
 
             {loading ? (
-              <p style={{ textAlign: 'center', color: 'var(--muted)' }}>Loading...</p>
+              <CardSkeletonList count={2} />
             ) : collabOrgs.length === 0 ? (
               <p className="empty-state">Belum ada organisasi lain yang membuka kolaborasi.</p>
             ) : (
@@ -138,7 +139,9 @@ export default function Collab() {
               Proposal event bersama yang dikirim ke organisasi Anda.
             </p>
 
-            {inbox.length === 0 ? (
+            {loading ? (
+              <CardSkeletonList count={2} />
+            ) : inbox.length === 0 ? (
               <p className="empty-state">Belum ada proposal kolaborasi.</p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>

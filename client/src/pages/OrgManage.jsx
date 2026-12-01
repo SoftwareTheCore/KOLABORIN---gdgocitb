@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import api from '../api';
+import { CardSkeletonList, PageSkeleton } from '../components/LoadingSkeleton';
 
 const OrganizationAnalyticsChart = lazy(() => import('../components/OrganizationAnalyticsChart'));
 
@@ -155,7 +156,7 @@ export default function OrgManage() {
   };
 
   if (loading) {
-    return <main className="container org-manage-page"><p className="empty-state">Memuat workspace organisasi...</p></main>;
+    return <PageSkeleton />;
   }
 
   if (!org) {
@@ -221,7 +222,9 @@ export default function OrgManage() {
           </div>
           <div className="org-live-meta">
             <span className="org-live-indicator"><i /> Live · refresh 15 dtk</span>
-            <span>{lastUpdated ? `Terakhir diperbarui ${lastUpdated.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}` : 'Memuat data...'}</span>
+            {lastUpdated
+              ? <span>Terakhir diperbarui {lastUpdated.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span>
+              : <span className="skeleton-line skeleton-copy" aria-label="Memuat data analitik" />}
           </div>
         </div>
         {analyticsError && <p className="org-analytics-error">{analyticsError}</p>}
@@ -237,11 +240,11 @@ export default function OrgManage() {
             <span className="org-chart-period">7 hari</span>
           </div>
           {analyticsLoading && !analytics ? (
-            <div className="org-chart-placeholder">Memuat analitik...</div>
+            <span className="skeleton-block skeleton-large-block" aria-label="Memuat analitik" />
           ) : analytics ? (
             <>
               <div className="org-chart">
-                <Suspense fallback={<div className="org-chart-placeholder">Memuat visualisasi...</div>}>
+                <Suspense fallback={<span className="skeleton-block skeleton-large-block" aria-label="Memuat visualisasi" />}>
                   <OrganizationAnalyticsChart data={chartData} />
                 </Suspense>
               </div>
@@ -387,8 +390,10 @@ export default function OrgManage() {
               </Link>
             ))}
           </div>
+        ) : analyticsLoading ? (
+          <CardSkeletonList count={2} />
         ) : (
-          <p className="empty-state">{analyticsLoading ? 'Memuat event...' : 'Belum ada event organisasi.'}</p>
+          <p className="empty-state">Belum ada event organisasi.</p>
         )}
       </section>
     </main>

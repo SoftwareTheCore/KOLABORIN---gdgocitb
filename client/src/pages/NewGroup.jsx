@@ -15,6 +15,7 @@ export default function NewGroup() {
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [locationsLoading, setLocationsLoading] = useState(true);
 
   useEffect(() => {
     api.get('/locations')
@@ -24,7 +25,8 @@ export default function NewGroup() {
           setFormData(prev => ({ ...prev, location_id: res.data[0].id }));
         }
       })
-      .catch(console.error);
+      .catch(console.error)
+      .finally(() => setLocationsLoading(false));
 
     // Default scheduled time: now + 1 hour formatted for datetime-local
     const d = new Date(Date.now() + 60 * 60 * 1000);
@@ -81,24 +83,28 @@ export default function NewGroup() {
 
           <div className="form-group">
             <label>Location (Campus Spot) *</label>
-            <select
-              required
-              value={formData.location_id}
-              onChange={e => setFormData({ ...formData, location_id: e.target.value })}
-              style={{
-                padding: '0.65rem 0.85rem',
-                borderRadius: 'var(--radius-btn)',
-                border: '1px solid var(--border)',
-                background: 'var(--bg)',
-                color: 'var(--text)'
-              }}
-            >
-              {locations.map(loc => (
-                <option key={loc.id} value={loc.id}>
-                  {loc.name} ({loc.type.replace('_', ' ')})
-                </option>
-              ))}
-            </select>
+            {locationsLoading ? (
+              <span className="skeleton-line skeleton-copy" aria-label="Memuat lokasi kampus" style={{ height: '2.75rem', width: '100%' }} />
+            ) : (
+              <select
+                required
+                value={formData.location_id}
+                onChange={e => setFormData({ ...formData, location_id: e.target.value })}
+                style={{
+                  padding: '0.65rem 0.85rem',
+                  borderRadius: 'var(--radius-btn)',
+                  border: '1px solid var(--border)',
+                  background: 'var(--bg)',
+                  color: 'var(--text)'
+                }}
+              >
+                {locations.map(loc => (
+                  <option key={loc.id} value={loc.id}>
+                    {loc.name} ({loc.type.replace('_', ' ')})
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
 
           <div className="form-row">

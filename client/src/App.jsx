@@ -32,7 +32,7 @@ const OrgLiveSpot = lazy(() => import('./pages/OrgLiveSpot'));
 
 function LandingOrHome() {
   const { user, loading } = useAuth();
-  if (loading) return null;
+  if (loading) return <PageSkeleton />;
   if (!user) return <Landing />;
   return <Home />;
 }
@@ -182,9 +182,7 @@ function AppContent() {
             path="/orgs/:id/live-spot"
             element={
               <ProtectedRoute allowedRoles={['organization']}>
-                <Suspense fallback={<main className="container"><p className="empty-state">Memuat Live Spot organisasi...</p></main>}>
-                  <OrgLiveSpot />
-                </Suspense>
+                <OrgLiveSpot />
               </ProtectedRoute>
             }
           />

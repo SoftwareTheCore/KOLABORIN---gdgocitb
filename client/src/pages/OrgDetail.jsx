@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../api';
+import { PageSkeleton } from '../components/LoadingSkeleton';
 
 export default function OrgDetail() {
   const { id } = useParams();
@@ -8,6 +9,8 @@ export default function OrgDetail() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setData(null);
+    setLoading(true);
     api.get(`/orgs/${id}`)
       .then(res => setData(res.data))
       .catch(console.error)
@@ -15,7 +18,7 @@ export default function OrgDetail() {
   }, [id]);
 
   if (loading) {
-    return <main className="container org-detail-page"><p className="empty-state">Memuat profil organisasi...</p></main>;
+    return <PageSkeleton />;
   }
 
   if (!data) {

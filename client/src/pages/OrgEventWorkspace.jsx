@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api';
+import { CardSkeletonList } from '../components/LoadingSkeleton';
 import {
   decodeQrFromImage,
   getQrCameraErrorMessage,
@@ -549,7 +550,7 @@ export default function OrgEventWorkspace({ mode = 'events' }) {
         </div>
 
         {loading || applicationsLoading ? (
-          <p className="empty-state">Memuat daftar pendaftar...</p>
+          <CardSkeletonList count={3} />
         ) : !events.length && !isRecruitmentView ? (
           <div className="org-workspace-empty">
             <strong>Belum ada event organisasi</strong>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import api from '../api';
+import { CardSkeletonList, PageSkeleton } from '../components/LoadingSkeleton';
 
 export default function CommunityRoom() {
   const { id } = useParams();
@@ -142,7 +143,7 @@ export default function CommunityRoom() {
   };
 
   if (loading && !community) {
-    return <main className="container community-workspace-page"><div className="empty-state">Menghubungkan ke Chat Hub...</div></main>;
+    return <PageSkeleton />;
   }
 
   if (loadError && !community) {
@@ -247,7 +248,7 @@ export default function CommunityRoom() {
 
           {loadError && <p className="community-inline-error">{loadError}</p>}
           <div className="community-messages">
-            {messages.map((message) => {
+            {loading ? <CardSkeletonList count={3} /> : messages.map((message) => {
               const isMe = message.user_id === user.id && !message.is_auto_reply;
               return (
                 <article

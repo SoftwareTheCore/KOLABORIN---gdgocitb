@@ -43,6 +43,20 @@ function createPendingIcon() {
   });
 }
 
+function createDraftIcon() {
+  return L.divIcon({
+    className: 'custom-map-marker',
+    html: `
+      <div class="marker-pin marker-pending">
+        <span class="marker-count">+</span>
+      </div>
+    `,
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    tooltipAnchor: [0, -16]
+  });
+}
+
 // Controller component for map interaction
 function MapController({ pickMode, onPick, center }) {
   const map = useMap();
@@ -77,6 +91,7 @@ export default function PlaceMap({
   pendingPins = [],
   pickMode = false,
   onPick = null,
+  draftPin = null,
   center = null
 }) {
   const defaultCenter = [
@@ -87,7 +102,7 @@ export default function PlaceMap({
   const mapCenter = center || defaultCenter;
 
   return (
-    <div className={`placemap-wrapper ${mini ? 'placemap-mini' : 'placemap-full'}`}>
+    <div className={`placemap-wrapper ${mini ? 'placemap-mini' : 'placemap-full'}${pickMode ? ' is-picking' : ''}`}>
       <MapContainer
         center={mapCenter}
         zoom={mini ? 15 : 16}
@@ -106,6 +121,21 @@ export default function PlaceMap({
 
         <MapController pickMode={pickMode} onPick={onPick} center={center} />
 
+        {draftPin && (
+          <Marker
+            position={[draftPin.latitude, draftPin.longitude]}
+            icon={createDraftIcon()}
+            interactive={false}
+          >
+            <Tooltip direction="top" offset={[0, -10]} opacity={1}>
+              <div className="map-tooltip-content">
+                <strong>Pin belum disimpan</strong>
+                <p>Lokasi ini akan ditambahkan setelah disimpan.</p>
+              </div>
+            </Tooltip>
+          </Marker>
+        )}
+
         {/* Active Locations Pins */}
         {places.map((place) => {
           const isSelected = selectedId === place.id;
@@ -115,7 +145,9 @@ export default function PlaceMap({
               position={[place.latitude, place.longitude]}
               icon={createPlaceIcon(place.active_people || 0, isSelected)}
               eventHandlers={{
-                click: () => onSelect(place.id)
+                click: () => {
+                  if (!pickMode) onSelect(place.id);
+                }
               }}
             >
               <Tooltip direction="top" offset={[0, -10]} opacity={1}>

@@ -2,6 +2,7 @@ const express = require('express');
 const pool = require('../db');
 const authMiddleware = require('../middleware/auth');
 const requireRole = require('../middleware/requireRole');
+const validateLocationInput = require('../services/locationInput');
 
 const router = express.Router();
 
@@ -44,6 +45,74 @@ router.delete('/locations/:id', async (req, res, next) => {
       return res.status(404).json({ error: 'Active location not found.' });
     }
     res.json({ message: 'Lokasi dihapus dari Campus Radar.' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /api/admin/locations (Create an active Campus Radar place)
+router.post('/locations', async (req, res, next) => {
+  const validation = validateLocationInput(req.body);
+  if (validation.error) {
+    return res.status(400).json({ error: validation.error });
+  }
+
+  try {
+    const location = validation.value;
+    const [result] = await pool.query(
+      `INSERT INTO locations (name, type, address, latitude, longitude, description, short_description)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [
+        location.name,
+        location.type,
+        location.address,
+        location.latitude,
+        location.longitude,
+        location.description,
+        location.short_description
+      ]
+    );
+    res.status(201).json({ id: result.insertId, message: 'Lokasi berhasil ditambahkan.' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// PATCH /api/admin/locations/:id (Update an active Campus Radar place)
+router.patch('/locations/:id', async (req, res, next) => {
+  const validation = validateLocationInput(req.body);
+  if (validation.error) {
+    return res.status(400).json({ error: validation.error });
+  }
+
+  try {
+    const location = validation.value;
+    const [result] = await pool.query(
+      `UPDATE locations
+       SET name = ?, type = ?, address = ?, latitude = ?, longitude = ?,
+           description = ?, short_description = ?
+       WHERE id = ? AND is_active = TRUE`,
+      [
+        location.name,
+        location.type,
+        location.address,
+        location.latitude,
+        location.longitude,
+        location.description,
+        location.short_description,
+        req.params.id
+      ]
+    );
+    if (result.affectedRows === 0) {
+      const [rows] = await pool.query(
+        'SELECT id FROM locations WHERE id = ? AND is_active = TRUE',
+        [req.params.id]
+      );
+      if (rows.length === 0) {
+        return res.status(404).json({ error: 'Active location not found.' });
+      }
+    }
+    res.json({ message: 'Lokasi berhasil diperbarui.' });
   } catch (err) {
     next(err);
   }

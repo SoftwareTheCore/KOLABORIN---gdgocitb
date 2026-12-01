@@ -251,7 +251,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="org-executive-chart">
-                  <Suspense fallback={<div className="org-chart-placeholder">Memuat grafik...</div>}>
+                  <Suspense fallback={<span className="skeleton-block skeleton-large-block" aria-label="Memuat grafik" />}>
                     <OrganizationTrendChart data={trendData} />
                   </Suspense>
                 </div>
@@ -297,7 +297,7 @@ export default function Home() {
                 </div>
                 {eventDistribution.length ? (
                   <div className="org-distribution-chart">
-                    <Suspense fallback={<div className="org-chart-placeholder">Memuat grafik...</div>}>
+                    <Suspense fallback={<span className="skeleton-block skeleton-large-block" aria-label="Memuat grafik" />}>
                       <OrganizationEventChart data={eventDistribution} />
                     </Suspense>
                   </div>
@@ -419,7 +419,6 @@ export default function Home() {
           <div className="admin-home-kpis">
             <article className="admin-home-kpi"><span>Mahasiswa terdaftar</span><strong>{homeData.totals.users}</strong><small>Pengguna student</small></article>
             <article className="admin-home-kpi"><span>Organisasi</span><strong>{homeData.totals.organizations}</strong><small>Seluruh status verifikasi</small></article>
-            <article className="admin-home-kpi"><span>Open Party aktif</span><strong>{homeData.totals.groups}</strong><small>Ruang belajar yang belum ditutup</small></article>
             <article className="admin-home-kpi"><span>Event dipublikasikan</span><strong>{homeData.totals.events}</strong><small>Agenda kampus yang tersedia</small></article>
           </div>
         </section>

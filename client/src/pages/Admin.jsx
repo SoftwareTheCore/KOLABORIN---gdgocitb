@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../api';
 import { CardSkeletonList } from '../components/LoadingSkeleton';
 
 export default function Admin() {
   const [activeTab, setActiveTab] = useState('orgs');
   const [pendingOrgs, setPendingOrgs] = useState([]);
-  const [locations, setLocations] = useState([]);
   const [pendingBadges, setPendingBadges] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -19,13 +19,11 @@ export default function Admin() {
   const loadAllQueues = async () => {
     setError('');
     try {
-      const [resOrgs, resLocations, resBadges] = await Promise.all([
+      const [resOrgs, resBadges] = await Promise.all([
         api.get('/admin/orgs/pending'),
-        api.get('/admin/locations'),
         api.get('/admin/badges/pending')
       ]);
       setPendingOrgs(resOrgs.data);
-      setLocations(resLocations.data);
       setPendingBadges(resBadges.data);
     } catch (err) {
       console.error(err);
@@ -49,17 +47,6 @@ export default function Admin() {
     }
   };
 
-  const handleRemoveLocation = async (location) => {
-    if (!window.confirm(`Hapus ${location.name} dari Campus Radar?`)) return;
-    try {
-      const res = await api.delete(`/admin/locations/${location.id}`);
-      setLocations((current) => current.filter((item) => item.id !== location.id));
-      showToast(res.data.message);
-    } catch (err) {
-      showToast(err.response?.data?.error || 'Lokasi gagal dihapus.');
-    }
-  };
-
   const handleBadgeAction = async (id, action) => {
     try {
       const res = await api.patch(`/admin/badges/${id}`, { action });
@@ -77,7 +64,7 @@ export default function Admin() {
       <div style={{ marginBottom: '1.5rem' }}>
         <h2>Admin Moderation Panel</h2>
         <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
-          Verifikasi organisasi, kelola lokasi Campus Radar, dan tinjau badge mahasiswa.
+          Verifikasi organisasi dan tinjau badge mahasiswa. Kelola lokasi melalui peta Campus Radar.
         </p>
       </div>
       {error && <div className="alert-error" role="alert">{error}</div>}
@@ -91,13 +78,13 @@ export default function Admin() {
         >
           Organizations ({pendingOrgs.length})
         </button>
-        <button
-          onClick={() => setActiveTab('places')}
-          className={activeTab === 'places' ? 'btn-primary' : 'btn-secondary'}
+        <Link
+          to="/map"
+          className="btn-secondary"
           style={{ fontSize: '0.85rem' }}
         >
-          Campus Radar ({locations.length})
-        </button>
+          Campus Radar ↗
+        </Link>
         <button
           onClick={() => setActiveTab('badges')}
           className={activeTab === 'badges' ? 'btn-primary' : 'btn-secondary'}
@@ -157,50 +144,7 @@ export default function Admin() {
             </div>
           )}
 
-          {/* TAB 2: CAMPUS RADAR */}
-          {activeTab === 'places' && (
-            <div>
-              {locations.length === 0 ? (
-                <div className="empty-state" style={{ padding: '3rem 1rem', background: 'var(--card)', borderRadius: 'var(--radius-card)', border: '1px solid var(--border)' }}>
-                  Semua lokasi Campus Radar sudah dihapus.
-                </div>
-              ) : (
-                <div className="admin-location-list">
-                  {locations.map((location) => (
-                    <div key={location.id} className="dash-card">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.75rem' }}>
-                        <div>
-                          <span className="tag-subject" style={{ textTransform: 'capitalize' }}>
-                            {location.type.replace(/_/g, ' ')}
-                          </span>
-                          <h3 style={{ marginTop: '0.3rem' }}>{location.name}</h3>
-                          <p style={{ fontSize: '0.85rem', color: 'var(--muted)', marginTop: '0.2rem' }}>
-                            {location.address || 'Lokasi kampus'} · {location.rating_count} penilaian
-                          </p>
-                          <p className="admin-location-rating" aria-label={`Rating ${location.rating} dari 5`}>
-                            <span aria-hidden="true">{'★'.repeat(Math.round(location.rating))}{'☆'.repeat(5 - Math.round(location.rating))}</span>
-                            <strong>{location.rating.toFixed(1)}</strong>
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => handleRemoveLocation(location)}
-                          className="btn-secondary"
-                          style={{ color: 'var(--danger)', borderColor: 'var(--danger)', fontSize: '0.85rem' }}
-                        >
-                          Hapus lokasi
-                        </button>
-                      </div>
-                      <p style={{ marginTop: '0.75rem', fontSize: '0.9rem', color: 'var(--text)' }}>
-                        {location.short_description || 'Belum ada deskripsi fasilitas.'}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* TAB 3: BADGES */}
+          {/* TAB 2: BADGES */}
           {activeTab === 'badges' && (
             <div>
               {pendingBadges.length === 0 ? (

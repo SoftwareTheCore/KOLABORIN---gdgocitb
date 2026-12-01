@@ -1,17 +1,14 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
+import { PageSkeleton } from '../components/LoadingSkeleton';
 
 export default function ProtectedRoute({ children, allowedRoles }) {
   const { user, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
-        <p style={{ color: 'var(--muted)' }}>Loading session...</p>
-      </div>
-    );
+    return <PageSkeleton />;
   }
 
   if (!user) {
@@ -30,11 +27,7 @@ export function VerifiedOrgRoute({ children }) {
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
-        <p style={{ color: 'var(--muted)' }}>Loading session...</p>
-      </div>
-    );
+    return <PageSkeleton />;
   }
 
   if (!user) {
@@ -51,7 +44,7 @@ export function VerifiedOrgRoute({ children }) {
 
 export function StudentRoute({ children }) {
   const { user, loading } = useAuth();
-  if (loading) return null;
+  if (loading) return <PageSkeleton />;
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== 'student') return <Navigate to="/" replace />;
   return children;

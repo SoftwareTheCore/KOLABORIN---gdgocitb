@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api';
+import { PageSkeleton } from '../components/LoadingSkeleton';
 
 export default function PublicProfile() {
   const { id } = useParams();
@@ -8,6 +9,8 @@ export default function PublicProfile() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setData(null);
+    setLoading(true);
     api.get(`/users/${id}`)
       .then((res) => setData(res.data))
       .catch(() => setData(null))
@@ -15,7 +18,7 @@ export default function PublicProfile() {
   }, [id]);
 
   if (loading) {
-    return <div className="container" style={{ padding: '3rem 1rem', textAlign: 'center' }}>Loading profile...</div>;
+    return <PageSkeleton />;
   }
 
   if (!data) {

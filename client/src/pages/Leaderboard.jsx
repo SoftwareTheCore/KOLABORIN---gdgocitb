@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import api from '../api';
+import { CardSkeletonList } from '../components/LoadingSkeleton';
 
 const medals = ['🥇', '🥈', '🥉'];
 
@@ -63,7 +64,7 @@ export default function Leaderboard() {
       {loadError ? (
         <div className="empty-state">{loadError}</div>
       ) : loading ? (
-        <div className="empty-state">Memuat peringkat...</div>
+        <CardSkeletonList count={3} />
       ) : leaderboard.length === 0 ? (
         <div className="empty-state">Belum ada data peringkat untuk ditampilkan.</div>
       ) : (

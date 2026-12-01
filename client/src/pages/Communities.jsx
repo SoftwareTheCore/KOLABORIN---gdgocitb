@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../api';
+import { CardSkeletonList } from '../components/LoadingSkeleton';
 
 export default function Communities() {
   const navigate = useNavigate();
@@ -118,7 +119,7 @@ export default function Communities() {
       </section>
 
       {loading ? (
-        <p className="empty-state">Memuat komunitas...</p>
+        <CardSkeletonList count={6} />
       ) : visibleCommunities.length === 0 ? (
         <div className="empty-state communities-empty">
           <h3>{communities.length ? 'Komunitas tidak ditemukan' : 'Belum ada komunitas'}</h3>

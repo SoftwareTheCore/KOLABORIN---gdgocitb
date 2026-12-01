@@ -2849,6 +2849,69 @@ a {
 .map-stitch-page .side-panel-header h2 {
   font-size: 1.25rem;
 }
+.placemap-wrapper.is-picking .leaflet-container {
+  cursor: crosshair;
+}
+.map-admin-panel {
+  display: grid;
+  gap: 1rem;
+}
+.map-admin-panel-heading h2 {
+  margin-top: 0.3rem;
+  font-size: 1.25rem;
+}
+.map-admin-panel-heading p,
+.map-pin-instructions {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.map-add-location {
+  width: 100%;
+}
+.map-location-form {
+  gap: 0.8rem;
+}
+.map-location-form h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.map-pin-coordinates {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.map-admin-location {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+.map-admin-location h3,
+.map-admin-location p {
+  margin: 0;
+}
+.map-admin-location p,
+.map-admin-location small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.map-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.map-location-actions button {
+  flex: 1 1 8rem;
+}
 
 .open-party-page .empty-state,
 .events-page .empty-state,
@@ -6785,21 +6848,12 @@ a {
   border-top: 3px solid var(--ok);
 }
 
-.admin-location-list {
-  display: grid;
-  gap: 1rem;
-}
-.admin-location-rating,
 .place-rating-summary,
 .place-rating-input {
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
-.admin-location-rating {
-  color: #a96800;
-}
-.admin-location-rating strong,
 .place-rating-summary strong {
   color: var(--text);
 }

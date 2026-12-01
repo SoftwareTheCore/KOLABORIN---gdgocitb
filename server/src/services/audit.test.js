@@ -29,6 +29,12 @@ assert.ok(
   'Admin place removal must preserve referenced data'
 );
 assert.ok(
+  read('src/routes/admin.js').includes("router.use(requireRole('admin'))")
+    && read('src/routes/admin.js').includes("router.post('/locations'")
+    && read('src/routes/admin.js').includes("router.patch('/locations/:id'"),
+  'Location creation and updates must remain admin-only'
+);
+assert.ok(
   !read('src/app.js').includes('/api/place-requests'),
   'Place requests must no longer be exposed by the API'
 );

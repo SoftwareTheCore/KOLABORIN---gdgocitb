@@ -1,21 +1,36 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import api from '../api';
 import PlaceMap from '../components/PlaceMap';
 import { CardSkeletonList } from '../components/LoadingSkeleton';
 
+const EMPTY_LOCATION_DRAFT = {
+  name: '',
+  type: 'study_spot',
+  address: '',
+  short_description: '',
+  description: ''
+};
+
 export default function MapPage() {
   const [searchParams] = useSearchParams();
   const { refreshProfile, user } = useAuth();
   const isOrganization = user?.role === 'organization';
+  const isAdmin = user?.role === 'admin';
   const [places, setPlaces] = useState([]);
   const [selectedPlaceId, setSelectedPlaceId] = useState(null);
   const [placeSearch, setPlaceSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('');
   const [placeGroups, setPlaceGroups] = useState([]);
+  const [groupsLoading, setGroupsLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState('');
+  const [locationMode, setLocationMode] = useState(null);
+  const [locationDraft, setLocationDraft] = useState(EMPTY_LOCATION_DRAFT);
+  const [draftPin, setDraftPin] = useState(null);
+  const [locationError, setLocationError] = useState('');
+  const [savingLocation, setSavingLocation] = useState(false);
 
   const showToast = (message) => {
     setToast(message);
@@ -27,11 +42,9 @@ export default function MapPage() {
       const { data } = await api.get('/locations/live');
       setPlaces(data);
       const placeQuery = searchParams.get('place');
-      if (placeQuery) {
-        setSelectedPlaceId(Number(placeQuery));
-      } else if (data.length > 0 && !selectedPlaceId) {
-        setSelectedPlaceId(data[0].id);
-      }
+      setSelectedPlaceId((current) => (
+        current ?? (placeQuery ? Number(placeQuery) : data[0]?.id ?? null)
+      ));
     } catch (err) {
       console.error('Failed to load Campus Radar:', err);
       showToast(err.response?.data?.error || 'Data Campus Radar gagal dimuat.');
@@ -44,17 +57,29 @@ export default function MapPage() {
     loadMapData();
     const interval = setInterval(loadMapData, 30000);
     return () => clearInterval(interval);
-  }, [searchParams]);
+  }, [searchParams, isAdmin]);
 
   useEffect(() => {
-    if (!selectedPlaceId || isOrganization) {
+    let active = true;
+    if (!selectedPlaceId || isOrganization || isAdmin) {
       setPlaceGroups([]);
-      return;
+      setGroupsLoading(false);
+      return undefined;
     }
+    setPlaceGroups([]);
+    setGroupsLoading(true);
     api.get(`/groups?location=${selectedPlaceId}`)
-      .then((response) => setPlaceGroups(response.data))
-      .catch((err) => console.error('Failed to load Open Party at this location:', err));
-  }, [selectedPlaceId, isOrganization]);
+      .then((response) => {
+        if (active) setPlaceGroups(response.data);
+      })
+      .catch((err) => console.error('Failed to load Open Party at this location:', err))
+      .finally(() => {
+        if (active) setGroupsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedPlaceId, isOrganization, isAdmin]);
 
   const normalizedSearch = placeSearch.trim().toLowerCase();
   const visiblePlaces = places.filter((place) => {
@@ -67,6 +92,88 @@ export default function MapPage() {
   });
   const selectedPlace = visiblePlaces.find((place) => place.id === selectedPlaceId);
   const placeTypes = [...new Set(places.map((place) => place.type).filter(Boolean))];
+  const mapCenter = useMemo(
+    () => selectedPlace ? [selectedPlace.latitude, selectedPlace.longitude] : null,
+    [selectedPlace?.latitude, selectedPlace?.longitude]
+  );
+
+  const startAddingLocation = () => {
+    setLocationMode('create');
+    setLocationDraft(EMPTY_LOCATION_DRAFT);
+    setDraftPin(null);
+    setLocationError('');
+    setSelectedPlaceId(null);
+  };
+
+  const startEditingLocation = () => {
+    if (!selectedPlace) return;
+    setLocationMode('edit');
+    setLocationDraft({
+      name: selectedPlace.name,
+      type: selectedPlace.type,
+      address: selectedPlace.address || '',
+      short_description: selectedPlace.short_description || '',
+      description: selectedPlace.description || ''
+    });
+    setDraftPin({
+      latitude: Number(selectedPlace.latitude),
+      longitude: Number(selectedPlace.longitude)
+    });
+    setLocationError('');
+  };
+
+  const cancelLocationEdit = () => {
+    setLocationMode(null);
+    setLocationDraft(EMPTY_LOCATION_DRAFT);
+    setDraftPin(null);
+    setLocationError('');
+  };
+
+  const handleSaveLocation = async (event) => {
+    event.preventDefault();
+    if (!draftPin) {
+      setLocationError('Klik peta untuk menentukan titik lokasi.');
+      return;
+    }
+
+    setSavingLocation(true);
+    setLocationError('');
+    const payload = {
+      ...locationDraft,
+      latitude: draftPin.latitude,
+      longitude: draftPin.longitude
+    };
+
+    try {
+      const response = locationMode === 'edit'
+        ? await api.patch(`/admin/locations/${selectedPlaceId}`, payload)
+        : await api.post('/admin/locations', payload);
+      const savedId = response.data.id || selectedPlaceId;
+      showToast(response.data.message);
+      setLocationMode(null);
+      setDraftPin(null);
+      await loadMapData();
+      if (savedId) setSelectedPlaceId(savedId);
+    } catch (err) {
+      console.error('Failed to save Campus Radar location:', err);
+      setLocationError(err.response?.data?.error || 'Lokasi gagal disimpan.');
+    } finally {
+      setSavingLocation(false);
+    }
+  };
+
+  const handleRemoveLocation = async (location) => {
+    if (!window.confirm(`Arsipkan ${location.name} dari Campus Radar? Riwayat event dan study group tetap dipertahankan.`)) return;
+    try {
+      const response = await api.delete(`/admin/locations/${location.id}`);
+      setPlaces((current) => current.filter((place) => place.id !== location.id));
+      setSelectedPlaceId(null);
+      showToast(response.data.message);
+    } catch (err) {
+      console.error('Failed to archive Campus Radar location:', err);
+      showToast(err.response?.data?.error || 'Lokasi gagal diarsipkan.');
+    }
+  };
 
   const handleJoinGroup = async (groupId) => {
     try {
@@ -93,6 +200,11 @@ export default function MapPage() {
     } catch (err) {
       showToast(err.response?.data?.error || 'Rating tempat gagal disimpan.');
     }
+  };
+
+  const handleMapPick = ({ lat, lng }) => {
+    setDraftPin({ latitude: lat, longitude: lng });
+    setLocationError('');
   };
 
   return (
@@ -147,7 +259,10 @@ export default function MapPage() {
             places={visiblePlaces}
             selectedId={selectedPlaceId}
             onSelect={setSelectedPlaceId}
-            center={selectedPlace ? [selectedPlace.latitude, selectedPlace.longitude] : null}
+            pickMode={isAdmin && Boolean(locationMode)}
+            onPick={handleMapPick}
+            draftPin={draftPin}
+            center={mapCenter}
           />
         </div>
 
@@ -158,7 +273,112 @@ export default function MapPage() {
       </div>
 
       <div className="map-side-panel">
-        {loading ? (
+        {isAdmin ? (
+          <section className="map-admin-panel" aria-label="Pengelolaan lokasi Campus Radar">
+            <div className="map-admin-panel-heading">
+              <span className="eyebrow">Admin Campus Radar</span>
+              <h2>Kelola lokasi peta</h2>
+              <p>Tambahkan tempat kampus, pilih pin di peta, atau perbarui lokasi yang sudah terdaftar.</p>
+            </div>
+
+            {locationMode ? (
+              <form className="auth-form map-location-form" onSubmit={handleSaveLocation}>
+                <h3>{locationMode === 'edit' ? 'Edit lokasi' : 'Tambah lokasi baru'}</h3>
+                <p className="map-pin-instructions">Klik peta untuk memilih atau memindahkan pin.</p>
+                <div className="map-pin-coordinates" aria-live="polite">
+                  {draftPin
+                    ? `${draftPin.latitude.toFixed(6)}, ${draftPin.longitude.toFixed(6)}`
+                    : 'Koordinat belum dipilih'}
+                </div>
+                <label className="form-group">
+                  <span>Nama lokasi *</span>
+                  <input
+                    required
+                    maxLength={150}
+                    value={locationDraft.name}
+                    onChange={(event) => setLocationDraft((current) => ({ ...current, name: event.target.value }))}
+                  />
+                </label>
+                <label className="form-group">
+                  <span>Tipe lokasi *</span>
+                  <select
+                    required
+                    value={locationDraft.type}
+                    onChange={(event) => setLocationDraft((current) => ({ ...current, type: event.target.value }))}
+                  >
+                    <option value="study_spot">Tempat belajar</option>
+                    <option value="meeting_room">Ruang rapat</option>
+                    <option value="event_venue">Venue event</option>
+                  </select>
+                </label>
+                <label className="form-group">
+                  <span>Alamat</span>
+                  <input
+                    maxLength={255}
+                    value={locationDraft.address}
+                    onChange={(event) => setLocationDraft((current) => ({ ...current, address: event.target.value }))}
+                  />
+                </label>
+                <label className="form-group">
+                  <span>Deskripsi singkat</span>
+                  <input
+                    maxLength={200}
+                    value={locationDraft.short_description}
+                    onChange={(event) => setLocationDraft((current) => ({ ...current, short_description: event.target.value }))}
+                  />
+                </label>
+                <label className="form-group">
+                  <span>Deskripsi fasilitas</span>
+                  <textarea
+                    rows={3}
+                    maxLength={5000}
+                    value={locationDraft.description}
+                    onChange={(event) => setLocationDraft((current) => ({ ...current, description: event.target.value }))}
+                  />
+                </label>
+                {locationError && <p className="alert-error" role="alert">{locationError}</p>}
+                <div className="map-location-actions">
+                  <button type="button" className="btn-secondary" onClick={cancelLocationEdit} disabled={savingLocation}>
+                    Batal
+                  </button>
+                  <button type="submit" className="btn-primary" disabled={savingLocation}>
+                    {savingLocation ? 'Menyimpan…' : locationMode === 'edit' ? 'Simpan perubahan' : 'Simpan lokasi'}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <>
+                <button type="button" className="btn-primary map-add-location" onClick={startAddingLocation}>
+                  + Tambah pin lokasi
+                </button>
+                {selectedPlace ? (
+                  <article className="map-admin-location">
+                    <span className="tag-subject">{selectedPlace.type.replace(/_/g, ' ')}</span>
+                    <h3>{selectedPlace.name}</h3>
+                    <p>{selectedPlace.address || 'Alamat belum tersedia'}</p>
+                    <small>{Number(selectedPlace.latitude).toFixed(6)}, {Number(selectedPlace.longitude).toFixed(6)}</small>
+                    <div className="map-location-actions">
+                      <button type="button" className="btn-secondary" onClick={startEditingLocation}>
+                        Edit / pindahkan
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        onClick={() => handleRemoveLocation(selectedPlace)}
+                      >
+                        Arsipkan lokasi
+                      </button>
+                    </div>
+                  </article>
+                ) : loading ? (
+                  <CardSkeletonList count={2} />
+                ) : (
+                  <p className="empty-state">Pilih pin pada peta untuk melihat atau mengelola lokasi.</p>
+                )}
+              </>
+            )}
+          </section>
+        ) : loading ? (
           <CardSkeletonList count={2} />
         ) : selectedPlace ? (
           <div>
@@ -212,7 +432,9 @@ export default function MapPage() {
                       + Buat Open Party
                     </Link>
                   </div>
-                  {placeGroups.length === 0 ? (
+                  {groupsLoading ? (
+                    <CardSkeletonList count={2} />
+                  ) : placeGroups.length === 0 ? (
                     <p className="empty-state">Belum ada Open Party mendatang di lokasi ini.</p>
                   ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import api from '../api';
+import { CardSkeletonList } from '../components/LoadingSkeleton';
 
 function resizeProfileImage(file) {
   const imageUrl = URL.createObjectURL(file);
@@ -34,6 +35,7 @@ function resizeProfileImage(file) {
 export default function Profile() {
   const { user, extra, refreshProfile } = useAuth();
   const [allBadges, setAllBadges] = useState([]);
+  const [badgesLoading, setBadgesLoading] = useState(user?.role === 'student');
   const [badgeError, setBadgeError] = useState('');
   const [editing, setEditing] = useState(false);
   const [nameDraft, setNameDraft] = useState('');
@@ -44,12 +46,14 @@ export default function Profile() {
 
   useEffect(() => {
     if (user?.role === 'student') {
+      setBadgesLoading(true);
       api.get('/badges/mine')
         .then((response) => setAllBadges(response.data))
         .catch((err) => {
           console.error('Failed to load badges:', err);
           setBadgeError('Lencana belum dapat dimuat.');
-        });
+        })
+        .finally(() => setBadgesLoading(false));
     }
   }, [user?.id, user?.role]);
 
@@ -182,7 +186,9 @@ export default function Profile() {
               </div>
               <span className="study-room-pill">{allBadges.length} lencana</span>
             </div>
-            {badgeError ? (
+            {badgesLoading ? (
+              <CardSkeletonList count={2} />
+            ) : badgeError ? (
               <p className="empty-state compact-empty">{badgeError}</p>
             ) : allBadges.length === 0 ? (
               <div className="profile-empty-badges">

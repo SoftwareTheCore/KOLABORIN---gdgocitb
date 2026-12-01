@@ -4,12 +4,15 @@ import { QRCodeSVG } from 'qrcode.react';
 import { useAuth } from '../auth/AuthContext';
 import api from '../api';
 import PlaceMap from '../components/PlaceMap';
+import { PageSkeleton } from '../components/LoadingSkeleton';
 
 export default function EventDetail() {
   const { id } = useParams();
   const { user } = useAuth();
 
   const [data, setData] = useState(null);
+  const [eventLoading, setEventLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [applicants, setApplicants] = useState([]);
   const [applyMessage, setApplyMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -33,6 +36,8 @@ export default function EventDetail() {
   };
 
   const loadEvent = async () => {
+    setEventLoading(true);
+    setLoadError('');
     try {
       const res = await api.get(`/events/${id}`);
       setData(res.data);
@@ -41,11 +46,15 @@ export default function EventDetail() {
         setApplicants(appRes.data);
       }
     } catch (err) {
-      console.error(err);
+      console.error('Failed to load event details:', err);
+      setLoadError(err.response?.data?.error || 'Detail event tidak dapat dimuat.');
+    } finally {
+      setEventLoading(false);
     }
   };
 
   useEffect(() => {
+    setData(null);
     loadEvent();
   }, [id]);
 
@@ -102,8 +111,12 @@ export default function EventDetail() {
     }
   };
 
+  if (!data && eventLoading) {
+    return <PageSkeleton />;
+  }
+
   if (!data) {
-    return <div className="container" style={{ padding: '3rem 1rem', textAlign: 'center' }}>Loading event details...</div>;
+    return <main className="container"><div className="alert-error">{loadError || 'Event tidak ditemukan.'}</div></main>;
   }
 
   const { event, myApplication, acceptedCount, isOwner } = data;
@@ -218,7 +231,7 @@ export default function EventDetail() {
                         </div>
                         <div className="event-ticket-qr">
                           {ticketLoading ? (
-                            <span>Memuat tiket…</span>
+                            <span className="skeleton-block" aria-label="Memuat tiket QR" />
                           ) : ticketCode ? (
                             <>
                               <QRCodeSVG value={ticketCode} size={160} level="M" includeMargin />

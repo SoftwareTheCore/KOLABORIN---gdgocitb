@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api';
+import { CardSkeletonList } from '../components/LoadingSkeleton';
 
 function formatEventDate(value, options) {
   return new Date(value).toLocaleString('id-ID', options);
@@ -107,7 +108,7 @@ export default function Events() {
       {loadError ? (
         <div className="empty-state">{loadError}</div>
       ) : loading ? (
-        <div className="empty-state">Memuat agenda kampus...</div>
+        <CardSkeletonList count={3} />
       ) : events.length === 0 ? (
         <div className="empty-state events-empty">
           <h2>Belum ada event mendatang</h2>
