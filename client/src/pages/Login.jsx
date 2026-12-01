@@ -2,6 +2,13 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import api from '../api';
+import Logo from '../components/Logo';
+
+const CAMPUS_PROOF = [
+  { initials: 'MK', label: 'Mikail · STEI' },
+  { initials: 'HM', label: 'HMIF ITB' },
+  { initials: 'AR', label: 'Arkan · FTI' },
+];
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -30,7 +37,7 @@ export default function Login() {
       login(res.data.token, res.data.user);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.error || 'Gagal masuk. Silakan periksa kembali email dan kata sandi Anda.');
+      setError(err.response?.data?.error || 'Gagal masuk. Periksa kembali email dan kata sandi Anda.');
     } finally {
       setSubmitting(false);
     }
@@ -49,189 +56,177 @@ export default function Login() {
     <div className="login-custom-container">
       <style>{css}</style>
 
-      {/* Main Content */}
-      <main className="lc-main">
-        <div className="lc-main-inner">
-          {/* Subtle Ambient Decorative Glow Spheres */}
-          <div className="lc-glow lc-glow-1"></div>
-          <div className="lc-glow lc-glow-2"></div>
-          <div className="lc-glow lc-glow-3"></div>
-
-          {/* Top Prompt Context Bar */}
-          <div className="lc-top-bar">
-            <Link to="/" className="lc-brand-clean">
-              <div className="lc-brand-icon">
-                <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>hub</span>
-              </div>
-              <span className="lc-brand-title">KOLABORIN</span>
+      <main className="lc-shell">
+        <div className="lc-card">
+          {/* Left Brand Panel (SignIn6 split pattern) */}
+          <div className="lc-brand-panel">
+            <Link to="/" className="lc-panel-logo-wrap" aria-label="KOLABORIN">
+              <Logo height={40} variant="horizontal" />
             </Link>
-            <div className="lc-register-prompt">
-              Belum punya akun?{' '}
-              <Link to="/register" className="lc-register-link">
-                Buat Akun Gratis
-              </Link>
+
+            <h2 className="lc-panel-headline">
+              Temukan teman belajar dan ruang kampus
+            </h2>
+
+            <div className="lc-panel-proof">
+              <div className="lc-proof-avatars" aria-hidden="true">
+                {CAMPUS_PROOF.map((item) => (
+                  <span key={item.initials} className="lc-proof-avatar" title={item.label}>
+                    {item.initials}
+                  </span>
+                ))}
+              </div>
+              <span className="lc-proof-text">
+                Untuk mahasiswa dan organisasi kampus
+              </span>
             </div>
           </div>
 
-          {/* Main Unified Authentication Card */}
-          <div className="lc-card">
-            {/* Header Hero Strip */}
-            <div className="lc-card-hero">
-              <div className="lc-hero-top">
-                <div className="lc-hero-icon">
-                  <span className="material-symbols-outlined" style={{ fontSize: '28px' }}>hub</span>
-                </div>
-              </div>
-              <h1 className="lc-card-title">Selamat Datang di KOLABORIN</h1>
+          {/* Right Form Panel */}
+          <div className="lc-form-panel">
+            <Link to="/" className="lc-mobile-logo" aria-label="KOLABORIN">
+              <Logo height={40} variant="horizontal" />
+            </Link>
+
+            <div className="lc-form-header">
+              <h1 className="lc-card-title">Masuk ke KOLABORIN</h1>
               <p className="lc-card-desc">
-                Masuk ke platform kolaborasi akademik dan jaringan mahasiswa ITB.
+                Gunakan email kampus untuk mengakses Campus Radar, Open Party, dan event.
               </p>
             </div>
 
-            <div className="lc-card-body">
-              {error && (
-                <div className="lc-error-banner">
-                  <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>error</span>
-                  <span>{error}</span>
+            {error && (
+              <div className="lc-error-banner">
+                <span className="material-symbols-outlined" aria-hidden="true">error</span>
+                <span>{error}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleLoginSubmit} className="lc-form">
+              <div className="lc-form-field">
+                <label className="lc-label" htmlFor="campus-identity">Email kampus</label>
+                <div className="lc-input-wrapper">
+                  <span className="material-symbols-outlined lc-input-icon" aria-hidden="true">mail</span>
+                  <input
+                    id="campus-identity"
+                    className={`lc-input ${highlightInputs ? 'lc-input-highlight' : ''}`}
+                    type="text"
+                    required
+                    placeholder="nama@kampus.ac.id"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </div>
-              )}
+              </div>
 
-              {/* Standard Credentials Form */}
-              <form onSubmit={handleLoginSubmit} className="lc-form">
-                {/* Field 1: Identifier */}
-                <div className="lc-form-field">
-                  <label className="lc-label" htmlFor="campus-identity">
-                    <span>Email Kampus</span>
-                    <span className="lc-label-hint">Gunakan email yang terdaftar</span>
-                  </label>
-                  <div className="lc-input-wrapper">
-                    <span className="material-symbols-outlined lc-input-icon">badge</span>
-                    <input
-                      id="campus-identity"
-                      className={`lc-input ${highlightInputs ? 'lc-input-highlight' : ''}`}
-                      type="text"
-                      required
-                      placeholder="nama@kampus.ac.id"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
-                  </div>
+              <div className="lc-form-field">
+                <div className="lc-label-row">
+                  <label className="lc-label" htmlFor="campus-password">Kata sandi</label>
                 </div>
-
-                {/* Field 2: Password */}
-                <div className="lc-form-field">
-                  <div className="lc-label-row">
-                    <label className="lc-label" htmlFor="campus-password">Kata Sandi</label>
-                    <span className="lc-forgot-link">Lupa Kata Sandi?</span>
-                  </div>
-                  <div className="lc-input-wrapper">
-                    <span className="material-symbols-outlined lc-input-icon">lock</span>
-                    <input
-                      id="campus-password"
-                      className={`lc-input ${highlightInputs ? 'lc-input-highlight' : ''}`}
-                      type={showPassword ? 'text' : 'password'}
-                      required
-                      placeholder="••••••••"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                    />
-                    <button
-                      type="button"
-                      aria-label="Tampilkan atau sembunyikan sandi"
-                      className="lc-eye-btn"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>
-                        {showPassword ? 'visibility_off' : 'visibility'}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Submit button */}
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className={`lc-submit-btn ${submitting ? 'lc-submit-submitting' : ''}`}
-                >
-                  {submitting ? (
-                    <>
-                      <span className="material-symbols-outlined lc-spin" style={{ fontSize: '20px' }}>sync</span>
-                      <span>Mengotentikasi Akun...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Masuk ke Workspace Kolaborin</span>
-                      <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>arrow_forward</span>
-                    </>
-                  )}
-                </button>
-              </form>
-
-              {/* Quick Prototype Demo Switcher Card */}
-              <div className="lc-demo-box">
-                <div className="lc-demo-header">
-                  <div className="lc-demo-title">
-                    <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#885500' }}>developer_mode</span>
-                    <span>Demo Prototype Persona Quick Access</span>
-                  </div>
-                  <span className="lc-demo-badge">1-Click Fill</span>
-                </div>
-                <p className="lc-demo-desc">
-                  Pilih profil simulasi di bawah untuk menguji alur multi-role tanpa mengisi form manual:
-                </p>
-
-                <div className="lc-persona-list">
-                  {/* Persona 1: Student */}
+                <div className="lc-input-wrapper">
+                  <span className="material-symbols-outlined lc-input-icon" aria-hidden="true">lock</span>
+                  <input
+                    id="campus-password"
+                    className={`lc-input lc-password-input ${highlightInputs ? 'lc-input-highlight' : ''}`}
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    placeholder="Masukkan kata sandi"
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
                   <button
                     type="button"
-                    className="lc-persona-item"
-                    onClick={() => applyPersona('mikail@kolaborin.test', 'Password123!')}
+                    aria-label="Tampilkan atau sembunyikan sandi"
+                    className="lc-eye-btn"
+                    onClick={() => setShowPassword(!showPassword)}
                   >
-                    <div className="lc-persona-left">
-                      <div className="lc-persona-avatar bg-indigo-light">MK</div>
-                      <div className="lc-persona-info">
-                        <span className="lc-persona-name">Mikail (Mahasiswa)</span>
-                        <span className="lc-persona-role">Mahasiswa STEI '22 • mikail@kolaborin.test</span>
-                      </div>
-                    </div>
-                    <span className="material-symbols-outlined lc-persona-arrow">login</span>
-                  </button>
-
-                  {/* Persona 2: Organization */}
-                  <button
-                    type="button"
-                    className="lc-persona-item"
-                    onClick={() => applyPersona('hima@kolaborin.test', 'Password123!')}
-                  >
-                    <div className="lc-persona-left">
-                      <div className="lc-persona-avatar bg-emerald-light">HM</div>
-                      <div className="lc-persona-info">
-                        <span className="lc-persona-name">HMIF ITB (Organisasi)</span>
-                        <span className="lc-persona-role">Pemilik Organisasi Terverifikasi • hima@kolaborin.test</span>
-                      </div>
-                    </div>
-                    <span className="material-symbols-outlined lc-persona-arrow">login</span>
-                  </button>
-
-                  {/* Persona 3: Admin */}
-                  <button
-                    type="button"
-                    className="lc-persona-item"
-                    onClick={() => applyPersona('admin@kolaborin.test', 'Password123!')}
-                  >
-                    <div className="lc-persona-left">
-                      <div className="lc-persona-avatar bg-amber-light">AD</div>
-                      <div className="lc-persona-info">
-                        <span className="lc-persona-name">Admin KOLABORIN</span>
-                        <span className="lc-persona-role">Administrator Kampus • admin@kolaborin.test</span>
-                      </div>
-                    </div>
-                    <span className="material-symbols-outlined lc-persona-arrow">login</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      {showPassword ? 'visibility_off' : 'visibility'}
+                    </span>
                   </button>
                 </div>
               </div>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className={`lc-submit-btn ${submitting ? 'lc-submit-submitting' : ''}`}
+              >
+                {submitting ? (
+                  <>
+                    <span className="material-symbols-outlined lc-spin" aria-hidden="true">sync</span>
+                    <span>Memeriksa akun...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Masuk ke Workspace</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                  </>
+                )}
+              </button>
+            </form>
+
+            <div className="lc-divider">
+              <span className="lc-divider-line" />
+              <span className="lc-divider-text">akun demo 1-klik</span>
+              <span className="lc-divider-line" />
             </div>
+
+            <div className="lc-persona-list">
+              <button
+                type="button"
+                className="lc-persona-item"
+                onClick={() => applyPersona('mikail@kolaborin.test', 'Password123!')}
+              >
+                <div className="lc-persona-left">
+                  <div className="lc-persona-avatar">MK</div>
+                  <div className="lc-persona-info">
+                    <span className="lc-persona-name">Mikail (Mahasiswa)</span>
+                    <span className="lc-persona-role">STEI · mikail@kolaborin.test</span>
+                  </div>
+                </div>
+                <span className="material-symbols-outlined lc-persona-arrow" aria-hidden="true">login</span>
+              </button>
+
+              <button
+                type="button"
+                className="lc-persona-item"
+                onClick={() => applyPersona('hima@kolaborin.test', 'Password123!')}
+              >
+                <div className="lc-persona-left">
+                  <div className="lc-persona-avatar">HM</div>
+                  <div className="lc-persona-info">
+                    <span className="lc-persona-name">HMIF ITB (Organisasi)</span>
+                    <span className="lc-persona-role">Organisasi · hima@kolaborin.test</span>
+                  </div>
+                </div>
+                <span className="material-symbols-outlined lc-persona-arrow" aria-hidden="true">login</span>
+              </button>
+
+              <button
+                type="button"
+                className="lc-persona-item"
+                onClick={() => applyPersona('admin@kolaborin.test', 'Password123!')}
+              >
+                <div className="lc-persona-left">
+                  <div className="lc-persona-avatar">AD</div>
+                  <div className="lc-persona-info">
+                    <span className="lc-persona-name">Admin KOLABORIN</span>
+                    <span className="lc-persona-role">Administrator · admin@kolaborin.test</span>
+                  </div>
+                </div>
+                <span className="material-symbols-outlined lc-persona-arrow" aria-hidden="true">login</span>
+              </button>
+            </div>
+
+            <p className="lc-footer-prompt">
+              Belum punya akun?{' '}
+              <Link to="/register" className="lc-register-link">
+                Daftar Akun
+              </Link>
+            </p>
           </div>
         </div>
       </main>
@@ -243,220 +238,178 @@ const css = `
 .login-custom-container {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  background-color: #faf8ff;
-  color: #131b2e;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #f5f7fa;
+  color: #111827;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   font-size: 14px;
   line-height: 22px;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
 }
 .login-custom-container * {
   box-sizing: border-box;
 }
-
-.lc-brand-clean {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: inherit;
-}
-.lc-brand-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background-color: #3525cd;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 10px rgba(53, 37, 205, 0.25);
-}
-.lc-brand-title {
+.login-custom-container .material-symbols-outlined {
   font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: #3525cd;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
 }
 
-/* Main */
-.lc-main {
-  flex: 1;
+.lc-shell {
   width: 100%;
-  background: linear-gradient(180deg, #faf8ff 0%, rgba(242, 243, 255, 0.5) 50%, rgba(218, 226, 253, 0.25) 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.lc-main-inner {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  padding: 3rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  max-width: 880px;
 }
 
-/* Glow */
-.lc-glow {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 9999px;
-  z-index: 0;
-}
-.lc-glow-1 {
-  top: -80px; left: -80px;
-  width: 380px; height: 380px;
-  background-color: rgba(226, 223, 255, 0.45);
-  filter: blur(60px);
-}
-.lc-glow-2 {
-  bottom: -90px; right: -80px;
-  width: 440px; height: 440px;
-  background-color: rgba(226, 231, 255, 0.65);
-  filter: blur(70px);
-}
-.lc-glow-3 {
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(195, 192, 255, 0.2) 0%, transparent 70%);
-  filter: blur(80px);
-}
-
-/* Top context bar */
-.lc-top-bar {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 576px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
-}
-.lc-register-prompt {
-  font-size: 13px;
-  color: #464555;
-}
-.lc-register-link {
-  font-weight: 700;
-  color: #3525cd;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: color 0.15s;
-}
-.lc-register-link:hover {
-  color: #4f46e5;
-}
-
-/* Card */
 .lc-card {
-  position: relative;
-  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
-  max-width: 576px;
   background-color: #ffffff;
   border-radius: 16px;
-  box-shadow: 0 20px 50px -12px rgba(79, 70, 229, 0.1), 0 1px 3px rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   overflow: hidden;
-  border: 1px solid rgba(226, 231, 255, 0.8);
 }
-.lc-card-hero {
-  padding: 1.75rem 1.75rem 1rem;
-  background: linear-gradient(180deg, rgba(242, 243, 255, 0.8) 0%, #ffffff 100%);
+@media (min-width: 768px) {
+  .lc-card {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
 }
-.lc-hero-top {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-}
-.lc-hero-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background-color: #3525cd;
+
+/* Left Brand Panel */
+.lc-brand-panel {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  background: linear-gradient(180deg, #08254d 0%, #0d3266 100%);
   color: #ffffff;
+}
+@media (min-width: 768px) {
+  .lc-brand-panel {
+    display: flex;
+  }
+}
+.lc-panel-logo-wrap {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  text-decoration: none;
+}
+.lc-panel-headline {
+  margin: auto 0 0;
+  max-width: 16ch;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.lc-panel-proof {
+  margin-top: 32px;
   display: flex;
   align-items: center;
+  gap: 12px;
+}
+.lc-proof-avatars {
+  display: flex;
+}
+.lc-proof-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #08254d;
+  border: 2px solid #08254d;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(53, 37, 205, 0.28);
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: -8px;
+}
+.lc-proof-avatar:first-child {
+  margin-left: 0;
+}
+.lc-proof-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Right Form Panel */
+.lc-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px;
+  min-width: 0;
+}
+.lc-mobile-logo {
+  display: inline-flex;
+  width: fit-content;
+  text-decoration: none;
+}
+@media (min-width: 768px) {
+  .lc-mobile-logo {
+    display: none;
+  }
+}
+.lc-form-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 .lc-card-title {
-  margin: 0 0 4px;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: #131b2e;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #111827;
 }
 .lc-card-desc {
   margin: 0;
-  font-size: 14px;
-  color: #464555;
-}
-
-.lc-card-body {
-  padding: 0.5rem 1.75rem 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  font-size: 13px;
+  color: #4b5565;
+  line-height: 20px;
 }
 
 .lc-error-banner {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
-  background-color: #ffdad6;
-  color: #93000a;
+  padding: 12px 14px;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.16);
   border-radius: 8px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
-/* Form */
 .lc-form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 14px;
 }
 .lc-form-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 .lc-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: #131b2e;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.lc-label-hint {
-  font-size: 11px;
-  color: #777587;
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
 }
 .lc-label-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-.lc-forgot-link {
-  font-size: 11px;
-  font-weight: 600;
-  color: #3525cd;
-  cursor: pointer;
-}
-.lc-forgot-link:hover {
-  text-decoration: underline;
 }
 .lc-input-wrapper {
   position: relative;
@@ -466,75 +419,76 @@ const css = `
 .lc-input-icon {
   position: absolute;
   left: 12px;
-  color: #777587;
-  font-size: 20px;
+  color: #6b7487;
   pointer-events: none;
 }
 .lc-input {
   width: 100%;
-  height: 44px;
-  padding: 0 12px 0 42px;
+  height: 40px;
+  padding: 0 12px 0 38px;
   border-radius: 8px;
-  background-color: #f2f3ff;
-  border: 1px solid transparent;
-  color: #131b2e;
+  background-color: #f5f7fa;
+  border: 1px solid rgba(17, 24, 39, 0.09);
+  color: #111827;
   font-size: 14px;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lc-input:focus {
   outline: none;
   background-color: #ffffff;
-  border-color: #3525cd;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  border-color: #0068bd;
+  box-shadow: 0 0 0 3px rgba(0, 104, 189, 0.14);
+}
+.lc-password-input {
+  padding-right: 48px;
 }
 .lc-input-highlight {
-  background-color: rgba(226, 223, 255, 0.6) !important;
+  background-color: #eef4fb !important;
+  border-color: #0068bd !important;
 }
 .lc-eye-btn {
   position: absolute;
-  right: 12px;
+  right: 10px;
   background: transparent;
   border: none;
-  color: #777587;
+  color: #6b7487;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2px;
+  padding: 4px;
 }
 .lc-eye-btn:hover {
-  color: #131b2e;
+  color: #111827;
 }
 
-/* Submit */
 .lc-submit-btn {
   width: 100%;
-  margin-top: 6px;
-  height: 48px;
+  margin-top: 4px;
+  height: 40px;
   border-radius: 8px;
-  background-color: #4f46e5;
+  background-color: #08254d;
   color: #ffffff;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
+  font-family: inherit;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lc-submit-btn:hover {
-  background-color: #3525cd;
-  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.45);
+  background-color: #0d3266;
 }
 .lc-submit-btn:active {
-  transform: scale(0.99);
+  transform: scale(0.98);
 }
 .lc-submit-submitting {
-  opacity: 0.85;
+  opacity: 0.8;
 }
 .lc-spin {
   animation: lc-spin-anim 1s linear infinite;
@@ -544,66 +498,45 @@ const css = `
   to { transform: rotate(360deg); }
 }
 
-/* Demo box */
-.lc-demo-box {
-  margin-top: 4px;
-  background-color: rgba(242, 243, 255, 0.8);
-  border-radius: 12px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border: 1px solid rgba(226, 231, 255, 0.9);
-}
-.lc-demo-header {
+.lc-divider {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
 }
-.lc-demo-title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.lc-divider-line {
+  height: 1px;
+  flex: 1;
+  background-color: rgba(17, 24, 39, 0.08);
+}
+.lc-divider-text {
   font-size: 12px;
-  font-weight: 700;
-  color: #131b2e;
+  color: #6b7487;
 }
-.lc-demo-badge {
-  font-size: 11px;
-  color: #885500;
-  background-color: #ffddb8;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-weight: 700;
-}
-.lc-demo-desc {
-  margin: 0;
-  font-size: 12px;
-  color: #464555;
-  line-height: 1.5;
-}
+
 .lc-persona-list {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 6px;
-  margin-top: 4px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
 }
 .lc-persona-item {
   width: 100%;
+  min-width: 0;
   padding: 8px 12px;
   border-radius: 8px;
-  background-color: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  background-color: #f5f7fa;
+  border: 1px solid rgba(17, 24, 39, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
   text-align: left;
-  transition: all 0.15s;
+  font-family: inherit;
+  transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lc-persona-item:hover {
-  background-color: rgba(226, 223, 255, 0.4);
-  border-color: #3525cd;
+  background-color: #eef4fb;
+  border-color: #0068bd;
 }
 .lc-persona-left {
   display: flex;
@@ -612,43 +545,67 @@ const css = `
   min-width: 0;
 }
 .lc-persona-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 9999px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  color: #08254d;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   flex-shrink: 0;
 }
-.bg-indigo-light { background-color: #e2dfff; color: #3525cd; }
-.bg-emerald-light { background-color: #6ffbbe; color: #005236; }
-.bg-amber-light { background-color: #ffddb8; color: #684000; }
-
 .lc-persona-info {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 .lc-persona-name {
-  font-size: 12px;
-  font-weight: 700;
-  color: #131b2e;
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
 }
 .lc-persona-role {
-  font-size: 11px;
-  color: #464555;
+  font-size: 12px;
+  color: #6b7487;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+@media (max-width: 480px) {
+  .lc-persona-left,
+  .lc-persona-info {
+    flex: 1;
+  }
+  .lc-persona-role {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 .lc-persona-arrow {
-  font-size: 18px;
-  color: #777587;
-  transition: color 0.15s;
+  color: #6b7487;
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lc-persona-item:hover .lc-persona-arrow {
-  color: #3525cd;
+  color: #0068bd;
+}
+
+.lc-footer-prompt {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: #4b5565;
+}
+.lc-register-link {
+  font-weight: 500;
+  color: #08254d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lc-register-link:hover {
+  color: #0068bd;
 }
 `;

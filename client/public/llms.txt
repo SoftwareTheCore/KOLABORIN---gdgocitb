@@ -1,0 +1,9 @@
+# KOLABORIN
+
+KOLABORIN membantu mahasiswa menemukan teman belajar, ruang kampus, komunitas, dan acara.
+
+## Halaman utama
+
+- [Beranda](/)
+- [Daftar akun](/register)
+- [Masuk](/login)

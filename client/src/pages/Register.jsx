@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import api from '../api';
+import Logo from '../components/Logo';
 
 const FACULTY_PROGRAMS = {
   STEI: {
@@ -121,6 +122,7 @@ const FACULTY_PROGRAMS = {
 export default function Register() {
   const [searchParams] = useSearchParams();
   const initialEmail = searchParams.get('email') || '';
+  const initialRole = searchParams.get('role') === 'organization' ? 'organization' : 'student';
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState(initialEmail);
@@ -130,7 +132,7 @@ export default function Register() {
   const [major, setMajor] = useState(FACULTY_PROGRAMS.STEI.programs[0].value);
   const [otherFaculty, setOtherFaculty] = useState('');
   const [otherMajor, setOtherMajor] = useState('');
-  const [role, setRole] = useState('student');
+  const [role, setRole] = useState(initialRole);
   const [organizationName, setOrganizationName] = useState('');
   const [agreeTerms, setAgreeTerms] = useState(true);
   const [error, setError] = useState('');
@@ -196,52 +198,55 @@ export default function Register() {
     <div className="register-custom-container">
       <style>{css}</style>
 
-      <main className="rc-main">
-        <div className="rc-main-inner">
-          {/* Subtle Ambient Decorative Glow Spheres */}
-          <div className="rc-glow rc-glow-1"></div>
-          <div className="rc-glow rc-glow-2"></div>
-          <div className="rc-glow rc-glow-3"></div>
-
-          {/* Top Bar with Brand & Login Prompt */}
-          <div className="rc-top-bar">
-            <Link to="/" className="rc-brand-clean">
-              <div className="rc-brand-icon">
-                <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>hub</span>
-              </div>
-              <span className="rc-brand-title">KOLABORIN</span>
+      <main className="rc-shell">
+        <div className="rc-card">
+          {/* Left Brand Panel (SignIn6 split pattern) */}
+          <div className="rc-brand-panel">
+            <Link to="/" className="rc-panel-logo-wrap" aria-label="KOLABORIN">
+              <Logo height={40} variant="horizontal" />
             </Link>
-            <div className="rc-login-prompt">
-              Sudah punya akun?{' '}
-              <Link to="/login" className="rc-login-link">
-                Masuk di Sini
-              </Link>
+
+            <h2 className="rc-panel-headline">
+              Mulai kolaborasi lintas fakultas di kampus
+            </h2>
+
+            <div className="rc-panel-proof">
+              <div className="rc-proof-avatars" aria-hidden="true">
+                <span className="rc-proof-avatar">MK</span>
+                <span className="rc-proof-avatar">HM</span>
+                <span className="rc-proof-avatar">AR</span>
+              </div>
+              <span className="rc-proof-text">
+                Untuk mahasiswa dan organisasi kampus
+              </span>
             </div>
           </div>
 
-          {/* Main Card */}
-          <div className="rc-card">
-            <div className="rc-card-hero">
-              <div className="rc-hero-top">
-                <div className="rc-hero-icon">
-                  <span className="material-symbols-outlined" style={{ fontSize: '28px' }}>school</span>
-                </div>
-              </div>
-              <h1 className="rc-card-title">Pendaftaran Akun Mahasiswa</h1>
+          {/* Right Form Panel */}
+          <div className="rc-form-panel">
+            <Link to="/" className="rc-mobile-logo" aria-label="KOLABORIN">
+              <Logo height={40} variant="horizontal" />
+            </Link>
+
+            <div className="rc-form-header">
+              <h1 className="rc-card-title">
+                {role === 'organization' ? 'Daftar Akun Organisasi' : 'Daftar Akun Mahasiswa'}
+              </h1>
               <p className="rc-card-desc">
-                Buat profil kolaborasi akademik Anda dan temukan teman belajar satu kampus.
+                {role === 'organization'
+                  ? 'Daftarkan organisasi kampus Anda untuk proses verifikasi.'
+                  : 'Buat profil kolaborasi akademik dan temukan teman belajar.'}
               </p>
             </div>
 
-            <div className="rc-card-body">
-              {error && (
-                <div className="rc-error-banner">
-                  <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>error</span>
-                  <span>{error}</span>
-                </div>
-              )}
+            {error && (
+              <div className="rc-error-banner">
+                <span className="material-symbols-outlined" aria-hidden="true">error</span>
+                <span>{error}</span>
+              </div>
+            )}
 
-              <form onSubmit={handleSubmit} className="rc-form">
+            <form onSubmit={handleSubmit} className="rc-form">
                 {/* Full Name */}
                 <div className="rc-form-field">
                   <label className="rc-label" htmlFor="name">Nama Lengkap</label>
@@ -398,7 +403,7 @@ export default function Register() {
                       placeholder="Kombinasi huruf, angka, &amp; simbol"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="rc-input"
+                      className="rc-input rc-password-input"
                     />
                     <button
                       type="button"
@@ -441,7 +446,6 @@ export default function Register() {
                   </label>
                 </div>
 
-                {/* Submit button */}
                 <button
                   type="submit"
                   disabled={submitting}
@@ -449,18 +453,24 @@ export default function Register() {
                 >
                   {submitting ? (
                     <>
-                      <span className="material-symbols-outlined rc-spin" style={{ fontSize: '20px' }}>sync</span>
-                      <span>Membuat Akun Profil...</span>
+                      <span className="material-symbols-outlined rc-spin" aria-hidden="true">sync</span>
+                      <span>Membuat Akun...</span>
                     </>
                   ) : (
                     <>
-                      <span>Buat Akun Kolaborin Saya</span>
-                      <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>arrow_forward</span>
+                      <span>Buat Akun KOLABORIN</span>
+                      <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                     </>
                   )}
                 </button>
               </form>
-            </div>
+
+              <p className="rc-footer-prompt">
+                Sudah punya akun?{' '}
+                <Link to="/login" className="rc-login-link">
+                  Masuk
+                </Link>
+              </p>
           </div>
         </div>
       </main>
@@ -472,193 +482,167 @@ const css = `
 .register-custom-container {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  background-color: #faf8ff;
-  color: #131b2e;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #f5f7fa;
+  color: #111827;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   font-size: 14px;
   line-height: 22px;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
 }
 .register-custom-container * {
   box-sizing: border-box;
 }
-
-.rc-brand-clean {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: inherit;
-}
-.rc-brand-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background-color: #3525cd;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 10px rgba(53, 37, 205, 0.25);
-}
-.rc-brand-title {
+.register-custom-container .material-symbols-outlined {
   font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: #3525cd;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
 }
 
-/* Main */
-.rc-main {
-  flex: 1;
+.rc-shell {
   width: 100%;
-  background: linear-gradient(180deg, #faf8ff 0%, rgba(242, 243, 255, 0.5) 50%, rgba(218, 226, 253, 0.25) 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.rc-main-inner {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  padding: 3rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  max-width: 960px;
 }
 
-/* Glow */
-.rc-glow {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 9999px;
-  z-index: 0;
-}
-.rc-glow-1 {
-  top: -80px; left: -80px;
-  width: 380px; height: 380px;
-  background-color: rgba(226, 223, 255, 0.45);
-  filter: blur(60px);
-}
-.rc-glow-2 {
-  bottom: -90px; right: -80px;
-  width: 440px; height: 440px;
-  background-color: rgba(226, 231, 255, 0.65);
-  filter: blur(70px);
-}
-.rc-glow-3 {
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(195, 192, 255, 0.2) 0%, transparent 70%);
-  filter: blur(80px);
-}
-
-/* Top bar */
-.rc-top-bar {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 620px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
-}
-.rc-login-prompt {
-  font-size: 13px;
-  color: #464555;
-}
-.rc-login-link {
-  font-weight: 700;
-  color: #3525cd;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: color 0.15s;
-}
-.rc-login-link:hover {
-  color: #4f46e5;
-}
-
-/* Card */
 .rc-card {
-  position: relative;
-  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
   width: 100%;
-  max-width: 620px;
   background-color: #ffffff;
   border-radius: 16px;
-  box-shadow: 0 20px 50px -12px rgba(79, 70, 229, 0.1), 0 1px 3px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   overflow: hidden;
-  border: 1px solid rgba(226, 231, 255, 0.8);
+  border: 1px solid rgba(17, 24, 39, 0.08);
 }
-.rc-card-hero {
-  padding: 1.75rem 1.75rem 1rem;
-  background: linear-gradient(180deg, rgba(242, 243, 255, 0.8) 0%, #ffffff 100%);
+@media (min-width: 768px) {
+  .rc-card {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
 }
-.rc-hero-top {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 0.75rem;
-}
-.rc-hero-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background-color: #3525cd;
+
+/* Left Brand Panel */
+.rc-brand-panel {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  background: linear-gradient(180deg, #08254d 0%, #0d3266 100%);
   color: #ffffff;
+}
+@media (min-width: 768px) {
+  .rc-brand-panel {
+    display: flex;
+  }
+}
+.rc-panel-logo-wrap {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  text-decoration: none;
+}
+.rc-panel-headline {
+  margin: auto 0 0;
+  max-width: 16ch;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.rc-panel-proof {
+  margin-top: 32px;
   display: flex;
   align-items: center;
+  gap: 12px;
+}
+.rc-proof-avatars {
+  display: flex;
+}
+.rc-proof-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #08254d;
+  border: 2px solid #08254d;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(53, 37, 205, 0.28);
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: -8px;
+}
+.rc-proof-avatar:first-child {
+  margin-left: 0;
+}
+.rc-proof-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Right Form Panel */
+.rc-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+}
+.rc-mobile-logo {
+  display: inline-flex;
+  width: fit-content;
+  text-decoration: none;
+}
+@media (min-width: 768px) {
+  .rc-mobile-logo {
+    display: none;
+  }
+}
+.rc-form-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 .rc-card-title {
-  margin: 0 0 4px;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: #131b2e;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #111827;
 }
 .rc-card-desc {
   margin: 0;
-  font-size: 14px;
-  color: #464555;
-}
-
-.rc-card-body {
-  padding: 0.5rem 1.75rem 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  font-size: 13px;
+  color: #4b5565;
+  line-height: 20px;
 }
 
 .rc-error-banner {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
-  background-color: #ffdad6;
-  color: #93000a;
+  padding: 12px 16px;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.16);
   border-radius: 8px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
-/* Form */
 .rc-form {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 16px;
 }
 .rc-form-grid-2 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 16px;
 }
 @media (min-width: 600px) {
   .rc-form-grid-2 { grid-template-columns: 1fr 1fr; }
@@ -670,16 +654,16 @@ const css = `
   gap: 4px;
 }
 .rc-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: #131b2e;
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 .rc-label-hint {
-  font-size: 11px;
-  color: #777587;
+  font-size: 12px;
+  color: #6b7487;
   font-weight: 400;
 }
 .rc-label-row {
@@ -695,30 +679,32 @@ const css = `
 .rc-input-icon {
   position: absolute;
   left: 12px;
-  color: #777587;
-  font-size: 20px;
+  color: #6b7487;
   pointer-events: none;
 }
 .rc-input {
   width: 100%;
   height: 44px;
-  padding: 0 12px 0 42px;
+  padding: 0 12px 0 40px;
   border-radius: 8px;
-  background-color: #f2f3ff;
-  border: 1px solid transparent;
-  color: #131b2e;
+  background-color: #f5f7fa;
+  border: 1px solid rgba(17, 24, 39, 0.09);
+  color: #111827;
   font-size: 14px;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .rc-input-plain {
   padding-left: 12px;
 }
+.rc-password-input {
+  padding-right: 48px;
+}
 .rc-input:focus {
   outline: none;
   background-color: #ffffff;
-  border-color: #3525cd;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  border-color: #0068bd;
+  box-shadow: 0 0 0 3px rgba(0, 104, 189, 0.14);
 }
 
 .rc-select-wrapper {
@@ -731,25 +717,25 @@ const css = `
   height: 44px;
   padding: 0 32px 0 12px;
   border-radius: 8px;
-  background-color: #f2f3ff;
-  border: 1px solid transparent;
-  color: #131b2e;
+  background-color: #f5f7fa;
+  border: 1px solid rgba(17, 24, 39, 0.09);
+  color: #111827;
   font-size: 14px;
   font-family: inherit;
   appearance: none;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .rc-select:focus {
   outline: none;
   background-color: #ffffff;
-  border-color: #3525cd;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  border-color: #0068bd;
+  box-shadow: 0 0 0 3px rgba(0, 104, 189, 0.14);
 }
 .rc-select-arrow {
   position: absolute;
   right: 10px;
-  color: #777587;
+  color: #6b7487;
   pointer-events: none;
 }
 
@@ -758,18 +744,17 @@ const css = `
   right: 12px;
   background: transparent;
   border: none;
-  color: #777587;
+  color: #6b7487;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2px;
+  padding: 4px;
 }
 .rc-eye-btn:hover {
-  color: #131b2e;
+  color: #111827;
 }
 
-/* Strength Meter */
 .rc-strength-wrap {
   display: flex;
   flex-direction: column;
@@ -780,25 +765,24 @@ const css = `
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
-  height: 6px;
+  height: 4px;
 }
 .rc-strength-bar {
-  background-color: #dae2fd;
+  background-color: #e4e8f0;
   border-radius: 9999px;
-  transition: background-color 0.2s;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bar-active {
-  background-color: #006c49;
+  background-color: #16a34a;
 }
 .rc-strength-text {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
-  color: #464555;
+  font-size: 12px;
+  color: #4b5565;
 }
 
-/* Terms */
 .rc-terms-row {
   display: flex;
   align-items: flex-start;
@@ -809,45 +793,43 @@ const css = `
   width: 16px;
   height: 16px;
   margin-top: 3px;
-  accent-color: #3525cd;
+  accent-color: #0068bd;
   cursor: pointer;
   flex-shrink: 0;
 }
 .rc-terms-label {
-  font-size: 12px;
-  color: #464555;
-  line-height: 1.5;
+  font-size: 13px;
+  color: #4b5565;
+  line-height: 20px;
   cursor: pointer;
 }
 
-/* Submit */
 .rc-submit-btn {
   width: 100%;
-  margin-top: 8px;
-  height: 48px;
-  border-radius: 10px;
-  background-color: #3525cd;
+  margin-top: 4px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: #08254d;
   color: #ffffff;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
+  font-family: inherit;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 14px rgba(53, 37, 205, 0.35);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .rc-submit-btn:hover {
-  background-color: #4f46e5;
-  box-shadow: 0 6px 20px rgba(53, 37, 205, 0.45);
+  background-color: #0d3266;
 }
 .rc-submit-btn:active {
-  transform: scale(0.99);
+  transform: scale(0.98);
 }
 .rc-submit-submitting {
-  opacity: 0.85;
+  opacity: 0.8;
 }
 .rc-spin {
   animation: rc-spin-anim 1s linear infinite;
@@ -855,5 +837,21 @@ const css = `
 @keyframes rc-spin-anim {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
+}
+
+.rc-footer-prompt {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: #4b5565;
+}
+.rc-login-link {
+  font-weight: 500;
+  color: #08254d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rc-login-link:hover {
+  color: #0068bd;
 }
 `;

@@ -1,1 +1,2 @@
-export const BRAND_PRIMARY = '#2563eb';
+export const BRAND_PRIMARY = '#0068bd';
+export const BRAND_NAVY = '#08254d';
