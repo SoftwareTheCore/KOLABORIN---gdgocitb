@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import Logo from '../components/Logo';
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -28,9 +29,9 @@ export default function Landing() {
       sub: 'Gedung Perpustakaan Pusat',
       tag: 'Area tenang',
       tagIcon: 'volume_off',
-      capacity: '40 kursi belajar',
-      facilities: 'Stopkontak di area meja',
-      condition: 'Suasana tenang',
+      capacity: '40 kursi',
+      facilities: 'Stopkontak meja',
+      condition: 'Tenang',
       wifi: 'Wi-Fi kampus',
       category: 'Silent Area',
     },
@@ -39,9 +40,9 @@ export default function Landing() {
       name: 'Labtek V Discussion Room',
       sub: 'Labtek V STEI Lt. 2',
       tag: 'Diskusi kelompok',
-      tagIcon: 'bolt',
+      tagIcon: 'groups',
       capacity: '12 kursi',
-      facilities: 'Whiteboard & stopkontak',
+      facilities: 'Whiteboard & daya',
       condition: 'Ruang diskusi',
       wifi: 'Wi-Fi kampus',
       category: 'Co-Working',
@@ -52,7 +53,7 @@ export default function Landing() {
       sub: 'Area Kantin Borju',
       tag: 'Tempat santai',
       tagIcon: 'restaurant',
-      capacity: '24 kursi bersama',
+      capacity: '24 kursi',
       facilities: 'Colokan terbatas',
       condition: 'Makanan tersedia',
       wifi: 'Wi-Fi publik',
@@ -63,11 +64,11 @@ export default function Landing() {
       name: 'Taman Cinta Labtek VIII',
       sub: 'Taman Labtek VIII',
       tag: 'Ruang terbuka',
-      tagIcon: 'groups',
-      capacity: '20 tempat duduk',
-      facilities: 'Area hijau',
-      condition: 'Tempat duduk terbuka',
-      wifi: 'Wi-Fi tidak stabil',
+      tagIcon: 'park',
+      capacity: '20 kursi',
+      facilities: 'Area terbuka',
+      condition: 'Udara terbuka',
+      wifi: 'Wi-Fi terbatas',
       category: 'Co-Working',
     },
   ];
@@ -86,18 +87,14 @@ export default function Landing() {
     <div className="stitch-landing-wrapper">
       <style>{css}</style>
 
-      {/* Header */}
       <header className="st-header">
         <div className="st-header-inner">
           <div className="st-header-left">
-            <Link to="/" className="st-brand">
-              <div className="st-brand-icon">
-                <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>hub</span>
-              </div>
-              <span className="st-brand-name">KOLABORIN</span>
+            <Link to="/" className="st-brand" aria-label="KOLABORIN">
+              <Logo height={40} variant="horizontal" />
             </Link>
 
-            <nav className="st-nav" aria-label="Navigasi profil KOLABORIN">
+            <nav className="st-nav" aria-label="Navigasi utama">
               <a
                 href="#landing-home"
                 className={navClass('landing-home')}
@@ -138,128 +135,104 @@ export default function Landing() {
 
           <div className="st-header-right">
             <div className="st-header-auth-buttons">
-              <Link to="/login" className="st-btn-ghost">Log In</Link>
+              <Link to="/login" className="st-btn-ghost">Masuk</Link>
               <Link to="/register" className="st-btn-primary">Daftar Akun</Link>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Main Viewport */}
       <main className="st-main">
-        {/* HERO SECTION */}
         <section className="st-hero-section" id="landing-home">
-          {/* Ambient Glow */}
-          <div className="st-glow st-glow-1"></div>
-          <div className="st-glow st-glow-2"></div>
-
           <div className="st-container">
             <div className="st-hero-grid">
-              {/* Left Column: Copy */}
               <div className="st-hero-copy">
-                <div className="st-eyebrow-pill">
-                  <span className="st-ping-dot-wrap">
-                    <span className="st-ping-anim"></span>
-                    <span className="st-ping-static"></span>
-                  </span>
-                  <span className="st-eyebrow-text">Platform Kolaborasi Kampus</span>
-                </div>
+                <span className="st-eyebrow-label">Platform kolaborasi kampus ITB</span>
 
                 <h1 className="st-hero-title">
-                  Lebih Banyak Koneksi. <br />
-                  <span className="st-highlight">Lebih Banyak Berkolaborasi.</span>
+                  Temukan teman belajar dan ruang kampus dalam satu tempat
                 </h1>
 
                 <p className="st-hero-subtitle">
-                  Temukan teman belajar lintas fakultas, cek informasi tempat di Campus Radar, bergabung ke komunitas, dan ikuti event kampus dalam satu platform.
+                  Cek fasilitas tempat di Campus Radar, bentuk kelompok belajar lewat Open Party, diskusikan mata kuliah di Chat Hub, dan kelola tiket event kampus.
                 </p>
 
                 <div className="st-hero-actions">
-                  <button onClick={() => navigate('/login')} className="st-cta-primary">
+                  <Link to="/login" className="st-cta-primary">
                     <span>Mulai Jelajah Kampus</span>
-                    <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>arrow_forward</span>
-                  </button>
-                  <button onClick={() => navigate('/organization-profile')} className="st-cta-secondary">
-                    <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#777587' }}>domain_verification</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                  </Link>
+                  <Link to="/organization-profile" className="st-cta-secondary">
+                    <span className="material-symbols-outlined" aria-hidden="true">domain_verification</span>
                     <span>Pelajari Fitur Organisasi</span>
-                  </button>
+                  </Link>
                 </div>
 
-                <div className="st-campus-email-note">
-                  <span className="material-symbols-outlined text-secondary" style={{ fontSize: '20px', color: '#006c49' }}>school</span>
-                  <p className="st-campus-email-note-text">
-                    Daftar dengan email kampus Anda, lalu pilih fakultas dan program studi atau isi informasi kampus secara manual.
-                  </p>
-                </div>
+                <p className="st-campus-note">
+                  Daftar dengan email kampus Anda, lalu pilih fakultas dan program studi atau isi informasi kampus secara manual.
+                </p>
               </div>
 
-              {/* Right Column: Preview Card */}
               <div className="st-hero-preview">
                 <div className="st-preview-card">
                   <div className="st-preview-topbar">
-                    <div className="st-preview-badge">
-                      <span className="st-ping-dot-wrap">
-                        <span className="st-ping-anim"></span>
-                        <span className="st-ping-static"></span>
-                      </span>
-                      <span className="st-preview-tag">INFO LOKASI · CONTOH</span>
-                    </div>
-
-                    <div className="st-active-students-pill">
-                      <span className="material-symbols-outlined text-primary" style={{ fontSize: '16px', color: '#3525cd' }}>groups</span>
-                      <span>Fasilitas &amp; deskripsi</span>
-                    </div>
+                    <span className="st-preview-tag">Campus Radar · Contoh lokasi</span>
+                    <span className="st-preview-meta">6.8915° S, 107.6107° E</span>
                   </div>
 
-                  {/* Mini Radar Map Canvas */}
                   <div className="st-map-preview-canvas">
-                    <svg viewBox="0 0 500 240" preserveAspectRatio="none" className="st-map-svg">
-                      <g stroke="#dae2fd" strokeLinecap="round" fill="none">
-                        <path d="M-20 40 L520 230" strokeWidth="36" opacity=".6" />
-                        <path d="M520 -10 L150 260" strokeWidth="30" opacity=".5" />
-                        <path d="M60 160 L400 70" stroke="#c3c0ff" strokeWidth="5" />
-                        <path d="M260 140 L500 240" stroke="#c3c0ff" strokeWidth="4" />
+                    <svg viewBox="0 0 500 240" preserveAspectRatio="none" className="st-map-svg" aria-hidden="true">
+                      <defs>
+                        <pattern id="radarGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(17,24,39,0.05)" strokeWidth="1" />
+                        </pattern>
+                      </defs>
+                      <rect width="500" height="240" fill="url(#radarGrid)" />
+                      <g stroke="rgba(8,37,77,0.10)" strokeLinecap="round" fill="none">
+                        <path d="M-20 48 L520 218" strokeWidth="28" />
+                        <path d="M490 -10 L140 250" strokeWidth="22" />
+                      </g>
+                      <g stroke="#0068bd" strokeLinecap="round" fill="none" opacity="0.45">
+                        <path d="M64 162 L396 74" strokeWidth="2.5" strokeDasharray="5 5" />
+                        <path d="M258 142 L488 228" strokeWidth="2" />
                       </g>
                     </svg>
 
-                    {/* Hotspot 1 */}
-                    <div className="st-floating-beacon beacon-1" onClick={() => navigate('/login')}>
-                      <span className="st-beacon-dot st-bg-error"></span>
+                    <button type="button" className="st-floating-beacon beacon-1" onClick={() => navigate('/login')}>
+                      <span className="st-beacon-dot st-dot-navy" />
                       <div className="st-beacon-info">
                         <span className="st-beacon-title">Perpustakaan Pusat</span>
                         <span className="st-beacon-sub">Area baca · 40 kursi</span>
                       </div>
-                    </div>
+                    </button>
 
-                    {/* Hotspot 2 */}
-                    <div className="st-floating-beacon beacon-2" onClick={() => navigate('/login')}>
-                      <span className="st-beacon-dot st-bg-secondary"></span>
+                    <button type="button" className="st-floating-beacon beacon-2" onClick={() => navigate('/login')}>
+                      <span className="st-beacon-dot st-dot-cobalt" />
                       <div className="st-beacon-info">
                         <span className="st-beacon-title">Labtek V Discussion Room</span>
                         <span className="st-beacon-sub">Ruang diskusi · 12 kursi</span>
                       </div>
-                    </div>
+                    </button>
                   </div>
 
-                  {/* Study Group Session Card */}
                   <div className="st-study-card">
                     <div className="st-study-left">
                       <div className="st-study-icon">
-                        <span className="material-symbols-outlined" style={{ fontSize: '22px' }}>code</span>
+                        <span className="material-symbols-outlined" aria-hidden="true">groups</span>
                       </div>
                       <div className="st-study-info">
                         <div className="st-study-heading">
                           <span className="st-study-title">Open Party Study Group</span>
-                          <span className="st-study-badge">Contoh informasi</span>
+                          <span className="st-study-badge">Contoh sesi</span>
                         </div>
                         <div className="st-study-meta">
-                          <span>Topik, jadwal, kapasitas, dan check-in QR</span>
+                          <span>Topik mata kuliah, jadwal, kapasitas, dan check-in QR</span>
                         </div>
                       </div>
                     </div>
-                    <button onClick={() => navigate('/login')} className="st-study-join-btn">
-                      <span>Join Group</span>
-                      <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>add_circle</span>
+                    <button type="button" onClick={() => navigate('/login')} className="st-study-join-btn">
+                      <span>Lihat Sesi</span>
+                      <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                     </button>
                   </div>
                 </div>
@@ -268,27 +241,26 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* METRICS BAR */}
         <section className="st-metrics-section">
           <div className="st-container">
             <div className="st-metrics-grid">
               <div className="st-metric-item">
-                <span className="st-metric-num text-primary">1 akun</span>
+                <span className="st-metric-num">1 akun</span>
                 <span className="st-metric-title">Untuk semua fitur</span>
                 <span className="st-metric-sub">Study group, komunitas, dan event</span>
               </div>
               <div className="st-metric-item">
-                <span className="st-metric-num text-dark">12</span>
+                <span className="st-metric-num">12</span>
                 <span className="st-metric-title">Fakultas / sekolah ITB</span>
                 <span className="st-metric-sub">Prodi menyesuaikan fakultas yang dipilih</span>
               </div>
               <div className="st-metric-item">
-                <span className="st-metric-num text-secondary">1–5</span>
+                <span className="st-metric-num">1–5</span>
                 <span className="st-metric-title">Rating Campus Radar</span>
-                <span className="st-metric-sub">Bintang per tempat belajar</span>
+                <span className="st-metric-sub">Ulasan per tempat belajar</span>
               </div>
               <div className="st-metric-item">
-                <span className="st-metric-num text-amber">QR</span>
+                <span className="st-metric-num">QR</span>
                 <span className="st-metric-title">Check-in kehadiran</span>
                 <span className="st-metric-sub">Open Party dan tiket event</span>
               </div>
@@ -296,116 +268,105 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* 4 CORE PILLARS BENTO */}
         <section className="st-pillars-section">
           <div className="st-container">
             <div className="st-pillars-head">
               <div>
-                <span className="st-pillar-kicker">EKOSISTEM MAHASISWA MODERN</span>
-                <h2 className="st-pillar-heading">Dirancang Khusus untuk Dinamika Kuliah Masa Kini</h2>
+                <span className="st-pillar-kicker">Alur kerja kampus</span>
+                <h2 className="st-pillar-heading">Kebutuhan belajar dan organisasi dalam satu alur</h2>
               </div>
               <p className="st-pillar-sub">
-                Semua kebutuhan akademis, pertemanan, dan proyek organisasi terhubung dalam alur kerja serba otomatis.
+                Mulai dari mencari ruang belajar, membentuk kelompok studi, hingga mengelola kegiatan mahasiswa.
               </p>
             </div>
 
             <div className="st-pillars-grid">
-              {/* Pillar 1 */}
-              <div className="st-pillar-card" onClick={() => navigate('/login')}>
+              <Link to="/login" className="st-pillar-card">
                 <div>
-                  <div className="st-pillar-icon-box text-primary">
-                    <span className="material-symbols-outlined" style={{ fontSize: '28px' }}>radar</span>
+                  <div className="st-pillar-icon-box">
+                    <span className="material-symbols-outlined" aria-hidden="true">radar</span>
                   </div>
-                  <span className="st-pillar-tag">Info Lokasi &amp; Fasilitas</span>
+                  <span className="st-pillar-tag">Info lokasi &amp; fasilitas</span>
                   <h3 className="st-pillar-title">Campus Radar &amp; Info Lokasi</h3>
                   <p className="st-pillar-desc">
-                    Gunakan filter jenis spot, lalu baca deskripsi, kapasitas tempat duduk, fasilitas Wi-Fi dan colokan, serta rating lokasi.
+                    Filter jenis spot, lalu lihat deskripsi, kapasitas tempat duduk, fasilitas Wi-Fi dan stopkontak, serta rating lokasi.
                   </p>
                 </div>
-                <div className="st-pillar-link text-primary">
-                  <span>Lihat Peta Kampus</span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>chevron_right</span>
+                <div className="st-pillar-link">
+                  <span>Lihat peta kampus</span>
+                  <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
                 </div>
-              </div>
+              </Link>
 
-              {/* Pillar 2 */}
-              <div className="st-pillar-card" id="feature-open-party" onClick={() => navigate('/login')}>
+              <Link to="/login" className="st-pillar-card" id="feature-open-party">
                 <div>
-                  <div className="st-pillar-icon-box text-secondary">
-                    <span className="material-symbols-outlined" style={{ fontSize: '28px' }}>group_add</span>
+                  <div className="st-pillar-icon-box">
+                    <span className="material-symbols-outlined" aria-hidden="true">group_add</span>
                   </div>
-                  <span className="st-pillar-tag st-tag-green">Matchmaking 1-Klik</span>
+                  <span className="st-pillar-tag">Sesi belajar terbuka</span>
                   <h3 className="st-pillar-title">Open Party Study Groups</h3>
                   <p className="st-pillar-desc">
-                    Temukan sesi belajar berdasarkan mata kuliah dan waktu, lihat kapasitas sebelum bergabung, lalu gunakan QR untuk check-in kehadiran.
+                    Temukan sesi belajar berdasarkan mata kuliah dan waktu, cek kapasitas sebelum bergabung, lalu gunakan QR untuk check-in.
                   </p>
                 </div>
-                <div className="st-pillar-link text-secondary">
-                  <span>Jelajahi Party Aktif</span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>chevron_right</span>
+                <div className="st-pillar-link">
+                  <span>Jelajahi Open Party</span>
+                  <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
                 </div>
-              </div>
+              </Link>
 
-              {/* Pillar 3 */}
-              <div className="st-pillar-card" id="feature-chat-hub" onClick={() => navigate('/login')}>
+              <Link to="/login" className="st-pillar-card" id="feature-chat-hub">
                 <div>
-                  <div className="st-pillar-icon-box text-primary">
-                    <span className="material-symbols-outlined" style={{ fontSize: '28px' }}>forum</span>
+                  <div className="st-pillar-icon-box">
+                    <span className="material-symbols-outlined" aria-hidden="true">forum</span>
                   </div>
-                  <span className="st-pillar-tag st-tag-purple">Komunitas Terarah</span>
-                  <h3 className="st-pillar-title">Hub Komunitas &amp; Chat</h3>
+                  <span className="st-pillar-tag">Komunitas terarah</span>
+                  <h3 className="st-pillar-title">Chat Hub &amp; Komunitas</h3>
                   <p className="st-pillar-desc">
-                    Bergabung ke komunitas kampus, diskusikan tugas di ruang obrolan, dan ikuti pengumuman dari pengelola komunitas.
+                    Bergabung ke komunitas kampus, diskusikan tugas di ruang obrolan, dan ikuti pengumuman dari pengelola.
                   </p>
                 </div>
-                <div className="st-pillar-link text-primary">
-                  <span>Buka Saluran Chat</span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>chevron_right</span>
+                <div className="st-pillar-link">
+                  <span>Buka Chat Hub</span>
+                  <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
                 </div>
-              </div>
+              </Link>
 
-              {/* Pillar 4 */}
-              <div className="st-pillar-card" id="feature-events" onClick={() => navigate('/login')}>
+              <Link to="/login" className="st-pillar-card" id="feature-events">
                 <div>
-                  <div className="st-pillar-icon-box text-amber">
-                    <span className="material-symbols-outlined" style={{ fontSize: '28px' }}>confirmation_number</span>
+                  <div className="st-pillar-icon-box">
+                    <span className="material-symbols-outlined" aria-hidden="true">confirmation_number</span>
                   </div>
-                  <span className="st-pillar-tag">Paperless Check-in</span>
+                  <span className="st-pillar-tag">Tiket QR</span>
                   <h3 className="st-pillar-title">Event Kampus &amp; Tiket</h3>
                   <p className="st-pillar-desc">
                     Temukan seminar, workshop, atau kompetisi; daftar, pantau status pengajuan, lalu gunakan tiket QR saat check-in.
                   </p>
                 </div>
-                <div className="st-pillar-link text-amber">
-                  <span>Cari Event Kampus</span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>chevron_right</span>
+                <div className="st-pillar-link">
+                  <span>Cari event kampus</span>
+                  <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
                 </div>
-              </div>
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* CAMPUS RADAR LOCATION INFORMATION */}
         <section className="st-spots-section" id="campus-radar">
           <div className="st-container">
             <div className="st-spots-header">
               <div>
-                <div className="st-live-feed-pill">
-                  <span className="st-ping-dot-wrap">
-                    <span className="st-ping-anim"></span>
-                    <span className="st-ping-static"></span>
-                  </span>
-                  <span className="st-feed-text">CONTOH INFORMASI CAMPUS RADAR</span>
-                </div>
-                <h2 className="st-spots-heading">Pilih Spot Belajar yang Sesuai</h2>
+                <span className="st-feed-text">Contoh informasi Campus Radar</span>
+                <h2 className="st-spots-heading">Pilih spot belajar yang sesuai</h2>
                 <p className="st-spots-subtitle">
-                  Contoh informasi fasilitas yang membantu mahasiswa memilih tempat tanpa menampilkan perkiraan keramaian realtime.
+                  Ringkasan fasilitas yang membantu mahasiswa memilih tempat berdasarkan kapasitas, daya listrik, dan kondisi area.
                 </p>
               </div>
 
               <div className="st-filter-group">
                 {['Semua Spot', 'Silent Area', 'Co-Working', 'Outdoor Cafe'].map((cat) => (
                   <button
+                    type="button"
                     key={cat}
                     onClick={() => setFilterSpot(cat)}
                     className={`st-filter-btn ${filterSpot === cat ? 'st-filter-active' : ''}`}
@@ -421,9 +382,9 @@ export default function Landing() {
                 <div key={spot.id} className="st-spot-card">
                   <div className="st-spot-body">
                     <div className="st-spot-top">
-                      <span className="st-occ-pill st-occ-primary">{spot.category}</span>
+                      <span className="st-occ-pill">{spot.category}</span>
                       <div className="st-spot-tag">
-                        <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>{spot.tagIcon}</span>
+                        <span className="material-symbols-outlined" aria-hidden="true">{spot.tagIcon}</span>
                         <span>{spot.tag}</span>
                       </div>
                     </div>
@@ -448,11 +409,11 @@ export default function Landing() {
 
                     <div className="st-spot-bottom">
                       <span className="st-wifi-badge">
-                        <span className="material-symbols-outlined" style={{ fontSize: '14px', color: '#006c49' }}>wifi</span>
+                        <span className="material-symbols-outlined" aria-hidden="true">wifi</span>
                         {spot.wifi}
                       </span>
-                      <button onClick={() => navigate('/login')} className="st-spot-action">
-                        Detail Meja →
+                      <button type="button" onClick={() => navigate('/login')} className="st-spot-action">
+                        Detail meja →
                       </button>
                     </div>
                   </div>
@@ -462,27 +423,23 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* CALL TO ACTION BANNER */}
         <section className="st-cta-section">
           <div className="st-container">
             <div className="st-cta-banner">
-              <div className="st-cta-decor st-cta-decor-1"></div>
-              <div className="st-cta-decor st-cta-decor-2"></div>
-
               <div className="st-cta-content">
-                <span className="st-cta-kicker">MULAI GRATIS DENGAN EMAIL KAMPUS</span>
-                <h2 className="st-cta-heading">Mulai Pengalaman Kolaborasi Kampus Generasi Baru</h2>
+                <span className="st-cta-kicker">Mulai dengan email kampus</span>
+                <h2 className="st-cta-heading">Siap bergabung dengan ruang kolaborasi kampus</h2>
                 <p className="st-cta-desc">
-                  Jelajahi tempat belajar, komunitas kampus, dan tiket kegiatan dengan email dari kampus Anda.
+                  Jelajahi tempat belajar, komunitas kampus, dan tiket kegiatan dengan akun mahasiswa atau organisasi Anda.
                 </p>
 
                 <form onSubmit={handleStartEmail} className="st-cta-form">
                   <div className="st-cta-input-box">
-                    <span className="material-symbols-outlined st-cta-icon">mail</span>
+                    <span className="material-symbols-outlined st-cta-icon" aria-hidden="true">mail</span>
                     <input
                       type="email"
                       required
-                      placeholder="Masukkan email kampus Anda"
+                      placeholder="nama@kampus.ac.id"
                       value={emailInput}
                       onChange={(e) => setEmailInput(e.target.value)}
                       className="st-cta-input"
@@ -490,12 +447,12 @@ export default function Landing() {
                   </div>
                   <button type="submit" className="st-cta-submit">
                     <span>Gabung Sekarang</span>
-                    <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>arrow_forward</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                   </button>
                 </form>
 
                 <p className="st-cta-legal">
-                  Daftar dengan email kampus dan kata sandi • Fakultas lain dapat diisi manual
+                  Daftar dengan email kampus dan kata sandi · Fakultas lain dapat diisi manual
                 </p>
               </div>
             </div>
@@ -503,13 +460,12 @@ export default function Landing() {
         </section>
       </main>
 
-      {/* Footer */}
       <footer className="st-footer">
         <div className="st-container st-footer-inner">
           <div className="st-footer-left">
-            <span className="st-footer-brand">KOLABORIN</span>
-            <span className="st-footer-sep">•</span>
-            <span>Platform Kolaborasi Kampus</span>
+            <Logo height={36} variant="horizontal" />
+            <span className="st-footer-sep">·</span>
+            <span>Platform kolaborasi kampus</span>
           </div>
 
           <div className="st-footer-links">
@@ -527,18 +483,23 @@ export default function Landing() {
 
 const css = `
 .stitch-landing-wrapper {
-  background-color: #faf8ff;
-  color: #131b2e;
+  background-color: #f5f7fa;
+  color: #111827;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 .stitch-landing-wrapper * {
   box-sizing: border-box;
 }
+.stitch-landing-wrapper .material-symbols-outlined {
+  font-size: 18px;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+}
 
 .st-container {
-  width: min(1344px, 100% - 3rem);
+  width: min(1280px, 100% - 3rem);
   margin-inline: auto;
 }
 
@@ -546,15 +507,14 @@ const css = `
 .st-header {
   position: fixed;
   top: 0; left: 0; right: 0;
-  height: 64px;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid #e2e7ff;
+  height: 68px;
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
   z-index: 100;
 }
 .st-header-inner {
   height: 100%;
-  max-width: 1344px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 1.5rem;
   display: flex;
@@ -567,27 +527,9 @@ const css = `
   gap: 2.5rem;
 }
 .st-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
   text-decoration: none;
-  color: inherit;
-}
-.st-brand-icon {
-  width: 32px; height: 32px;
-  border-radius: 8px;
-  background-color: #3525cd;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 10px rgba(53, 37, 205, 0.25);
-}
-.st-brand-name {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #3525cd;
 }
 .st-nav {
   display: none;
@@ -598,18 +540,18 @@ const css = `
   .st-nav { display: flex; }
 }
 .st-nav-item {
-  color: #464555;
+  color: #4b5565;
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
-  padding: 18px 0;
-  transition: color 0.15s;
+  padding: 22px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.st-nav-item:hover { color: #3525cd; }
+.st-nav-item:hover { color: #111827; }
 .st-nav-active {
-  color: #3525cd;
-  font-weight: 700;
-  border-bottom: 2px solid #3525cd;
+  color: #08254d;
+  border-bottom-color: #0068bd;
 }
 html {
   scroll-behavior: smooth;
@@ -622,248 +564,188 @@ html {
 .st-header-auth-buttons {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .st-btn-ghost {
-  padding: 8px 16px;
+  padding: 8px 12px;
   border-radius: 8px;
   font-size: 14px;
-  font-weight: 600;
-  color: #131b2e;
+  font-weight: 500;
+  color: #4b5565;
   text-decoration: none;
-  border: 1px solid #dae2fd;
-  background: #ffffff;
-  transition: all 0.15s;
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .st-btn-ghost:hover {
-  background: #f2f3ff;
-  border-color: #3525cd;
-  color: #3525cd;
+  color: #111827;
+  background: #eceff4;
 }
 .st-btn-primary {
-  padding: 8px 18px;
+  height: 36px;
+  padding: 0 16px;
   border-radius: 8px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   color: #ffffff;
-  background: #3525cd;
+  background: #08254d;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(53, 37, 205, 0.25);
-  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .st-btn-primary:hover {
-  background: #4f46e5;
-  box-shadow: 0 6px 16px rgba(53, 37, 205, 0.35);
+  background: #0d3266;
+}
+@media (max-width: 360px) {
+  .st-header-inner { padding: 0 12px; }
+  .st-header-auth-buttons { gap: 6px; }
+  .st-btn-ghost { padding-inline: 8px; }
+  .st-btn-primary { padding-inline: 10px; }
 }
 
 /* Main */
 .st-main {
-  padding-top: 64px;
+  padding-top: 68px;
 }
 
 /* Hero */
 .st-hero-section {
-  position: relative;
-  padding: 2.5rem 0 3.5rem;
-  overflow: hidden;
+  padding: 4rem 0 5rem;
 }
-.st-glow {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-  z-index: 0;
-}
-.st-glow-1 {
-  top: -120px; left: -100px;
-  width: 420px; height: 420px;
-  background: rgba(226, 223, 255, 0.45);
-  filter: blur(80px);
-}
-.st-glow-2 {
-  top: 30%; right: -80px;
-  width: 360px; height: 360px;
-  background: rgba(108, 248, 187, 0.25);
-  filter: blur(80px);
-}
-
 .st-hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 3rem;
   align-items: center;
-  position: relative;
-  z-index: 1;
 }
 @media (min-width: 1024px) {
-  .st-hero-grid { grid-template-columns: 1.05fr 0.95fr; }
+  .st-hero-grid { grid-template-columns: 1fr 1fr; }
 }
 
-.st-eyebrow-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #f2f3ff;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-}
-.st-ping-dot-wrap {
-  position: relative;
-  display: flex;
-  width: 8px; height: 8px;
-}
-.st-ping-anim {
-  position: absolute;
-  width: 100%; height: 100%;
-  border-radius: 9999px;
-  background-color: #006c49;
-  opacity: 0.75;
-  animation: st-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@keyframes st-ping {
-  75%, 100% { transform: scale(2); opacity: 0; }
-}
-.st-ping-static {
-  position: relative;
-  width: 8px; height: 8px;
-  border-radius: 9999px;
-  background-color: #006c49;
-}
-.st-eyebrow-text {
-  font-size: 12px;
-  font-weight: 600;
-  color: #464555;
-  letter-spacing: 0.02em;
+.st-eyebrow-label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0068bd;
 }
 
 .st-hero-title {
-  margin: 1.25rem 0 0;
-  font-size: clamp(38px, 5.2vw, 56px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: #131b2e;
-}
-.st-highlight {
-  color: #3525cd;
+  margin: 12px 0 0;
+  font-size: clamp(36px, 4.5vw, 52px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #08254d;
 }
 .st-hero-subtitle {
-  margin: 1.25rem 0 0;
-  font-size: 16px;
-  line-height: 26px;
-  color: #464555;
-  max-width: 540px;
+  margin: 20px 0 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: #4b5565;
+  max-width: 34rem;
 }
 .st-hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 1.75rem;
+  margin-top: 28px;
 }
 .st-cta-primary {
+  height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 26px;
-  border-radius: 12px;
-  background-color: #3525cd;
+  padding: 0 20px;
+  border-radius: 8px;
+  background-color: #08254d;
   color: #ffffff;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
+  font-family: inherit;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(53, 37, 205, 0.3);
-  transition: all 0.15s;
+  text-decoration: none;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .st-cta-primary:hover {
-  background-color: #4f46e5;
-  transform: translateY(-1px);
+  background-color: #0d3266;
+}
+.st-cta-primary:active {
+  transform: scale(0.98);
 }
 .st-cta-secondary {
+  height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 24px;
-  border-radius: 12px;
+  padding: 0 20px;
+  border-radius: 8px;
   background-color: #ffffff;
-  color: #131b2e;
+  color: #111827;
   font-size: 14px;
-  font-weight: 600;
-  border: 1px solid #dae2fd;
+  font-weight: 500;
+  font-family: inherit;
+  border: 1px solid rgba(17, 24, 39, 0.12);
   cursor: pointer;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-  transition: all 0.15s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  text-decoration: none;
 }
 .st-cta-secondary:hover {
-  background-color: #f2f3ff;
-  border-color: #3525cd;
+  background-color: #eceff4;
+  border-color: rgba(17, 24, 39, 0.2);
+}
+.st-cta-primary:focus-visible,
+.st-cta-secondary:focus-visible,
+.st-pillar-card:focus-visible {
+  outline: 3px solid #0068bd;
+  outline-offset: 3px;
 }
 
-.st-campus-email-note {
-  margin-top: 1.75rem;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.8);
-  padding: 10px 16px;
-  border-radius: 9999px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-  border: 1px solid #e2e7ff;
-}
-.st-campus-email-note-text {
-  margin: 0;
-  font-size: 11px;
-  color: #464555;
+.st-campus-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: #6b7487;
+  max-width: 34rem;
 }
 
 /* Hero Preview Card */
 .st-preview-card {
-  position: relative;
   background: #ffffff;
-  padding: 1.25rem;
+  padding: 16px;
   border-radius: 16px;
-  box-shadow: 0 20px 50px -12px rgba(79, 70, 229, 0.12), 0 1px 3px rgba(15, 23, 42, 0.05);
-  border: 1px solid #dae2fd;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(17, 24, 39, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 12px;
 }
 .st-preview-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-.st-preview-badge {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  padding: 0 4px;
 }
 .st-preview-tag {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #006c49;
-}
-.st-active-students-pill {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: #e2e7ff;
-  padding: 4px 12px;
-  border-radius: 9999px;
   font-size: 12px;
-  font-weight: 700;
-  color: #131b2e;
+  font-weight: 500;
+  color: #4b5565;
+}
+.st-preview-meta {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: #6b7487;
+  font-variant-numeric: tabular-nums;
 }
 
 .st-map-preview-canvas {
   position: relative;
   width: 100%;
-  height: 220px;
-  border-radius: 12px;
+  height: 224px;
+  border-radius: 10px;
   overflow: hidden;
-  background: linear-gradient(135deg, #f2f3ff 0%, #eaedff 100%);
-  border: 1px solid #dae2fd;
+  background: #f5f7fa;
+  border: 1px solid rgba(17, 24, 39, 0.08);
 }
 .st-map-svg {
   width: 100%; height: 100%;
@@ -871,54 +753,57 @@ html {
 }
 .st-floating-beacon {
   position: absolute;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  padding: 6px 10px;
+  background: #ffffff;
+  padding: 8px 12px;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  transition: transform 0.15s;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .st-floating-beacon:hover {
-  transform: scale(1.05);
+  border-color: #0068bd;
 }
-.beacon-1 { top: 28px; left: 32px; }
-.beacon-2 { bottom: 28px; right: 32px; }
+.beacon-1 { top: 24px; left: 24px; }
+.beacon-2 { bottom: 24px; right: 24px; }
 
 .st-beacon-dot {
   width: 8px; height: 8px;
   border-radius: 9999px;
   flex-shrink: 0;
 }
-.st-bg-error { background-color: #ba1a1a; }
-.st-bg-secondary { background-color: #006c49; }
+.st-dot-navy { background-color: #08254d; }
+.st-dot-cobalt { background-color: #0068bd; }
 .st-beacon-info {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 .st-beacon-title {
-  font-size: 10px;
-  font-weight: 700;
-  color: #131b2e;
-  line-height: 1.1;
+  font-size: 12px;
+  font-weight: 500;
+  color: #111827;
+  line-height: 1.2;
 }
 .st-beacon-sub {
-  font-size: 9px;
-  font-weight: 600;
+  font-size: 12px;
+  color: #6b7487;
+  line-height: 1.2;
 }
-.text-error { color: #ba1a1a; }
-.text-secondary { color: #006c49; }
 
 .st-study-card {
-  background: #f2f3ff;
-  padding: 1rem;
-  border-radius: 12px;
+  background: #f5f7fa;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 24, 39, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 @media (min-width: 640px) {
   .st-study-card {
@@ -933,10 +818,11 @@ html {
   gap: 12px;
 }
 .st-study-icon {
-  width: 40px; height: 40px;
-  border-radius: 10px;
-  background: #e2dfff;
-  color: #3525cd;
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  color: #4b5565;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -945,6 +831,7 @@ html {
 .st-study-info {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 .st-study-heading {
   display: flex;
@@ -952,72 +839,52 @@ html {
   gap: 8px;
 }
 .st-study-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: #131b2e;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
 }
 .st-study-badge {
-  font-size: 10px;
-  background: #6cf8bb;
-  color: #00714d;
-  padding: 2px 8px;
-  border-radius: 9999px;
-  font-weight: 700;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: #6b7487;
 }
 .st-study-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
   font-size: 12px;
-  color: #464555;
-}
-.st-study-avatars {
-  display: flex;
-  margin-left: 4px;
-}
-.st-avatar-mini {
-  width: 20px; height: 20px;
-  border-radius: 9999px;
-  font-size: 9px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: -5px;
-  border: 1.5px solid #ffffff;
+  color: #4b5565;
 }
 .st-study-join-btn {
-  background: #3525cd;
+  height: 36px;
+  background: #0068bd;
   color: #ffffff;
-  padding: 8px 16px;
+  padding: 0 14px;
   border-radius: 8px;
   border: none;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
+  font-family: inherit;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  box-shadow: 0 2px 8px rgba(53, 37, 205, 0.25);
-  transition: all 0.15s;
+  flex-shrink: 0;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .st-study-join-btn:hover {
-  background: #4f46e5;
+  background: #0057a0;
 }
 
 /* Metrics */
 .st-metrics-section {
   background: #ffffff;
-  padding: 2rem 0;
-  border-top: 1px solid #e2e7ff;
-  border-bottom: 1px solid #e2e7ff;
+  padding: 32px 0;
+  border-top: 1px solid rgba(17, 24, 39, 0.08);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
 }
 .st-metrics-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  gap: 24px;
 }
 @media (min-width: 768px) {
   .st-metrics-grid { grid-template-columns: repeat(4, 1fr); }
@@ -1027,37 +894,36 @@ html {
   flex-direction: column;
 }
 .st-metric-num {
-  font-size: clamp(32px, 4vw, 44px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.1;
+  color: #08254d;
+  font-variant-numeric: tabular-nums;
 }
-.text-primary { color: #3525cd; }
-.text-dark { color: #131b2e; }
-.text-amber { color: #885500; }
 .st-metric-title {
   font-size: 14px;
-  font-weight: 700;
-  color: #131b2e;
-  margin-top: 4px;
+  font-weight: 500;
+  color: #111827;
+  margin-top: 6px;
 }
 .st-metric-sub {
-  font-size: 12px;
-  color: #464555;
+  font-size: 13px;
+  color: #4b5565;
   margin-top: 2px;
 }
 
-/* 4 Pillars */
+/* Pillars */
 .st-pillars-section {
-  padding: 3.5rem 0;
-  background: #faf8ff;
+  padding: 64px 0;
+  background: #f5f7fa;
 }
 .st-pillars-head {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 @media (min-width: 768px) {
   .st-pillars-head {
@@ -1066,30 +932,30 @@ html {
   }
 }
 .st-pillar-kicker {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #3525cd;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0068bd;
 }
 .st-pillar-heading {
   margin: 4px 0 0;
   font-size: clamp(24px, 3vw, 32px);
-  font-weight: 700;
-  color: #131b2e;
+  font-weight: 500;
+  color: #111827;
   letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 .st-pillar-sub {
   margin: 0;
   font-size: 14px;
-  color: #464555;
-  max-width: 440px;
+  line-height: 22px;
+  color: #4b5565;
+  max-width: 420px;
 }
 
 .st-pillars-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 20px;
 }
 @media (min-width: 640px) {
   .st-pillars-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1099,73 +965,73 @@ html {
 }
 .st-pillar-card {
   background: #ffffff;
-  padding: 1.5rem;
-  border-radius: 16px;
-  border: 1px solid #dae2fd;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  color: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  text-decoration: none;
+  transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .st-pillar-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08);
-  border-color: #3525cd;
+  border-color: #0068bd;
 }
 .st-pillar-icon-box {
-  width: 48px; height: 48px;
-  border-radius: 12px;
-  background: #f2f3ff;
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: #eceff4;
+  color: #4b5565;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1rem;
+  margin-bottom: 16px;
 }
 .st-pillar-tag {
-  font-size: 11px;
-  font-weight: 700;
-  background: #e2e7ff;
-  color: #464555;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: #6b7487;
 }
-.st-tag-green { background: #6cf8bb; color: #00714d; }
-.st-tag-purple { background: #e2dfff; color: #3323cc; }
 .st-pillar-title {
   margin: 8px 0 6px;
-  font-size: 18px;
-  font-weight: 700;
-  color: #131b2e;
+  font-size: 16px;
+  font-weight: 500;
+  color: #111827;
 }
 .st-pillar-desc {
   margin: 0;
-  font-size: 13px;
-  line-height: 20px;
-  color: #464555;
+  font-size: 14px;
+  line-height: 22px;
+  color: #4b5565;
 }
 .st-pillar-link {
-  margin-top: 1.25rem;
-  padding-top: 0.75rem;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(17, 24, 39, 0.06);
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: space-between;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
+  color: #0068bd;
 }
 
 /* Spots */
 .st-spots-section {
-  padding: 3.5rem 0;
-  background: #f2f3ff;
+  padding: 64px 0;
+  background: #ffffff;
+  border-top: 1px solid rgba(17, 24, 39, 0.08);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
 }
 .st-spots-header {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 @media (min-width: 768px) {
   .st-spots-header {
@@ -1173,66 +1039,63 @@ html {
     align-items: flex-end;
   }
 }
-.st-live-feed-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 4px;
-}
 .st-feed-text {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #006c49;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0068bd;
+  margin-bottom: 4px;
 }
 .st-spots-heading {
   margin: 0;
   font-size: clamp(24px, 3vw, 32px);
-  font-weight: 700;
-  color: #131b2e;
+  font-weight: 500;
+  color: #111827;
   letter-spacing: -0.02em;
 }
 .st-spots-subtitle {
-  max-width: 680px;
+  max-width: 640px;
   margin: 8px 0 0;
-  color: #464555;
+  color: #4b5565;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 22px;
 }
 
 .st-filter-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  background: #ffffff;
+  gap: 4px;
+  background: #f5f7fa;
   padding: 4px;
-  border-radius: 12px;
-  border: 1px solid #dae2fd;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
 }
 .st-filter-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
   border: none;
   background: transparent;
-  font-size: 12px;
-  font-weight: 600;
-  color: #464555;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #4b5565;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .st-filter-btn:hover {
-  background: #f2f3ff;
-  color: #131b2e;
+  background: #eceff4;
+  color: #111827;
 }
 .st-filter-active {
-  background: #3525cd !important;
+  background: #08254d !important;
   color: #ffffff !important;
 }
 
 .st-spots-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 20px;
 }
 @media (min-width: 640px) {
   .st-spots-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1241,16 +1104,14 @@ html {
   .st-spots-grid { grid-template-columns: repeat(4, 1fr); }
 }
 .st-spot-card {
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid #dae2fd;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  overflow: hidden;
+  background: #f5f7fa;
+  border-radius: 12px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
   display: flex;
   flex-direction: column;
 }
 .st-spot-body {
-  padding: 1.25rem;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1261,56 +1122,52 @@ html {
   justify-content: space-between;
 }
 .st-occ-pill {
-  padding: 2px 10px;
-  border-radius: 9999px;
-  font-size: 11px;
-  font-weight: 700;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: #0068bd;
 }
-.st-occ-error { background: #ffdad6; color: #93000a; }
-.st-occ-secondary { background: #6cf8bb; color: #00714d; }
-.st-occ-primary { background: #dae2fd; color: #131b2e; }
-
 .st-spot-tag {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
-  color: #464555;
+  font-size: 12px;
+  color: #6b7487;
 }
 .st-spot-name {
-  margin: 10px 0 2px;
+  margin: 12px 0 2px;
   font-size: 16px;
-  font-weight: 700;
-  color: #131b2e;
+  font-weight: 500;
+  color: #111827;
 }
 .st-spot-loc {
   margin: 0;
-  font-size: 12px;
-  color: #464555;
+  font-size: 13px;
+  color: #4b5565;
 }
 .st-spot-matrix {
-  margin-top: 1rem;
+  margin-top: 16px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  background: #f2f3ff;
-  padding: 8px;
+  gap: 8px;
+  background: #ffffff;
+  padding: 12px;
   border-radius: 8px;
-  text-align: center;
+  border: 1px solid rgba(17, 24, 39, 0.06);
 }
 .st-spot-matrix b {
   display: block;
   font-size: 13px;
-  font-weight: 700;
-  color: #131b2e;
+  font-weight: 500;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
 }
 .st-spot-matrix span {
-  font-size: 10px;
-  color: #464555;
+  font-size: 12px;
+  color: #6b7487;
 }
 .st-spot-bottom {
-  margin-top: 1rem;
-  padding-top: 8px;
+  margin-top: auto;
+  padding-top: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1318,16 +1175,17 @@ html {
 .st-wifi-badge {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 11px;
-  color: #464555;
+  gap: 6px;
+  font-size: 12px;
+  color: #4b5565;
 }
 .st-spot-action {
   background: transparent;
   border: none;
-  font-size: 12px;
-  font-weight: 700;
-  color: #3525cd;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #0068bd;
   cursor: pointer;
 }
 .st-spot-action:hover {
@@ -1336,63 +1194,39 @@ html {
 
 /* CTA */
 .st-cta-section {
-  padding: 3.5rem 0;
-  background: #faf8ff;
+  padding: 64px 0;
+  background: #f5f7fa;
 }
 .st-cta-banner {
-  position: relative;
-  background: #3525cd;
-  border-radius: 20px;
-  padding: 2.5rem 2rem;
+  background: #08254d;
+  border-radius: 16px;
+  padding: 40px 32px;
   color: #ffffff;
-  overflow: hidden;
-  box-shadow: 0 20px 40px rgba(53, 37, 205, 0.3);
-}
-.st-cta-decor {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-}
-.st-cta-decor-1 {
-  width: 320px; height: 320px;
-  background: rgba(255, 255, 255, 0.1);
-  filter: blur(50px);
-  bottom: -60px; right: -60px;
-}
-.st-cta-decor-2 {
-  width: 200px; height: 200px;
-  background: rgba(111, 251, 190, 0.2);
-  filter: blur(40px);
-  top: 0; right: 25%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .st-cta-content {
-  position: relative;
-  z-index: 1;
-  max-width: 640px;
+  max-width: 600px;
 }
 .st-cta-kicker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  background: rgba(255, 255, 255, 0.2);
-  padding: 4px 12px;
-  border-radius: 9999px;
-  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  color: #93c5fd;
 }
 .st-cta-heading {
-  margin: 1rem 0 0;
-  font-size: clamp(28px, 4vw, 36px);
-  font-weight: 800;
+  margin: 8px 0 0;
+  font-size: clamp(24px, 3.5vw, 32px);
+  font-weight: 500;
   line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 .st-cta-desc {
-  margin: 0.75rem 0 0;
-  font-size: 14px;
-  line-height: 22px;
-  color: #e2dfff;
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: #cbd5e1;
 }
 .st-cta-form {
-  margin-top: 1.5rem;
+  margin-top: 24px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1406,57 +1240,56 @@ html {
 }
 .st-cta-icon {
   position: absolute;
-  left: 12px; top: 12px;
-  color: #777587;
-  font-size: 20px;
+  left: 12px; top: 13px;
+  color: #6b7487;
   pointer-events: none;
 }
 .st-cta-input {
   width: 100%;
-  height: 46px;
-  padding: 0 14px 0 42px;
-  border-radius: 10px;
-  border: none;
+  height: 44px;
+  padding: 0 14px 0 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   background: #ffffff;
-  color: #131b2e;
+  color: #111827;
   font-size: 14px;
   font-family: inherit;
 }
 .st-cta-input:focus {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(111, 251, 190, 0.5);
+  outline: 2px solid #0068bd;
+  outline-offset: 2px;
 }
 .st-cta-submit {
-  height: 46px;
-  padding: 0 22px;
-  border-radius: 10px;
-  background: #6ffbbe;
-  color: #002113;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: #0068bd;
+  color: #ffffff;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
+  font-family: inherit;
   border: none;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: all 0.15s;
+  gap: 8px;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .st-cta-submit:hover {
-  background: #4edea3;
+  background: #0077d4;
 }
 .st-cta-legal {
-  margin: 8px 0 0;
-  font-size: 11px;
-  color: rgba(226, 223, 255, 0.8);
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: #94a3b8;
 }
 
 /* Footer */
 .st-footer {
   background: #ffffff;
-  border-top: 1px solid #e2e7ff;
-  padding: 1.5rem 0;
+  border-top: 1px solid rgba(17, 24, 39, 0.08);
+  padding: 24px 0;
 }
 .st-footer-inner {
   display: flex;
@@ -1464,8 +1297,8 @@ html {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: 12px;
-  color: #464555;
+  font-size: 13px;
+  color: #4b5565;
 }
 @media (min-width: 640px) {
   .st-footer-inner { flex-direction: row; }
@@ -1473,20 +1306,16 @@ html {
 .st-footer-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
-.st-footer-brand {
-  font-weight: 700;
-  color: #3525cd;
-}
-.st-footer-sep { color: #dae2fd; }
+.st-footer-sep { color: rgba(17, 24, 39, 0.2); }
 .st-footer-links {
   display: flex;
   align-items: center;
   gap: 16px;
-  color: #777587;
+  color: #6b7487;
 }
 .st-footer-link { cursor: pointer; }
-.st-footer-link:hover { color: #3525cd; }
-.st-footer-right { color: #777587; }
+.st-footer-link:hover { color: #111827; }
+.st-footer-right { color: #6b7487; }
 `;

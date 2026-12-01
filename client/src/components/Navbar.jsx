@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { strings } from '../strings';
+import Logo from './Logo';
 
 export default function Navbar({ sidebarCollapsed = false, onToggleSidebar = () => {} }) {
   const { user, extra, logout } = useAuth();
@@ -55,9 +56,12 @@ export default function Navbar({ sidebarCollapsed = false, onToggleSidebar = () 
         data-collapsed={sidebarCollapsed}
       >
         <div className="app-sidebar-header">
-          <Link to="/" className="nav-brand" onClick={closeMenu}>
-            <span className="nav-brand-mark" aria-hidden="true">K</span>
-            <span className="nav-brand-copy">KOLABORIN</span>
+          <Link to="/" className="nav-brand" onClick={closeMenu} aria-label="KOLABORIN">
+            {sidebarCollapsed ? (
+              <Logo height={28} variant="mark" className="nav-brand-logo-mark" />
+            ) : (
+              <Logo height={40} variant="horizontal" className="nav-brand-logo" />
+            )}
           </Link>
           <button
             type="button"
@@ -142,7 +146,7 @@ export default function Navbar({ sidebarCollapsed = false, onToggleSidebar = () 
                   <input
                     type="search"
                     aria-label="Cari study group"
-                    placeholder="Cari study group..."
+                    placeholder="Cari grup"
                     value={searchTerm}
                     onChange={(event) => setSearchTerm(event.target.value)}
                   />

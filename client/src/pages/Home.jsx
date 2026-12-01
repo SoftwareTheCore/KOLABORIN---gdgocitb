@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useState, useEffect } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import api from '../api';
 import PlaceMap from '../components/PlaceMap';
@@ -170,21 +170,9 @@ export default function Home() {
             <strong>{hasVerifiedOrganization ? 'Workspace organisasi aktif' : 'Menunggu verifikasi organisasi'}</strong>
             <span>{orgs.length ? `${orgs.length} organisasi · ${organizationSummary.events} event dipublikasikan` : 'Daftarkan organisasi untuk mulai mengelola kegiatan kampus.'}</span>
           </div>
-          <span className="org-home-auto-refresh">● Sinkron otomatis · 30 dtk</span>
-          {orgs[0] && <Link to={`/orgs/${orgs[0].id}`}>Lihat profil publik ↗</Link>}
+          <span className="org-home-auto-refresh">Sinkron setiap 30 dtk</span>
+          {orgs[0] && <Link to={`/orgs/${orgs[0].id}`}>Lihat profil publik →</Link>}
         </div>
-
-        <nav className="org-home-tabs" aria-label="Navigasi workspace organisasi">
-          <NavLink to="/" end>Home</NavLink>
-          {orgs[0] && (
-            <>
-              <NavLink to={`/orgs/${orgs[0].id}/events`}>Event &amp; Workshop</NavLink>
-              <NavLink to={`/orgs/${orgs[0].id}/recruitment`}>Rekrutmen</NavLink>
-              <NavLink to={`/orgs/${orgs[0].id}/live-spot`}>Ruang &amp; Venue</NavLink>
-              <NavLink to={`/orgs/${orgs[0].id}/settings`}>Pengaturan Organisasi</NavLink>
-            </>
-          )}
-        </nav>
 
         <header className="org-executive-header">
           <div>
@@ -194,15 +182,23 @@ export default function Home() {
           </div>
           <div className="org-executive-actions">
             <button type="button" className="btn-secondary" onClick={() => exportOrganizationReport(organizationAnalytics)} disabled={!organizationAnalytics.length}>
-              ↓ Ekspor laporan
+              <span className="material-symbols-outlined" aria-hidden="true">download</span>
+              Ekspor laporan
             </button>
             <button type="button" className="btn-secondary" onClick={fetchHomeData}>
-              ↻ Perbarui data
+              <span className="material-symbols-outlined" aria-hidden="true">refresh</span>
+              Perbarui data
             </button>
             {orgs[0] ? (
-              <Link to={`/orgs/${orgs[0].id}/manage`} className="btn-primary">＋ Publikasikan event</Link>
+              <Link to={`/orgs/${orgs[0].id}/manage`} className="btn-primary">
+                <span className="material-symbols-outlined" aria-hidden="true">add</span>
+                Publikasikan event
+              </Link>
             ) : (
-              <Link to="/orgs/new" className="btn-primary">＋ Daftarkan organisasi</Link>
+              <Link to="/orgs/new" className="btn-primary">
+                <span className="material-symbols-outlined" aria-hidden="true">add</span>
+                Daftarkan organisasi
+              </Link>
             )}
           </div>
         </header>
@@ -217,22 +213,22 @@ export default function Home() {
           <>
             <section className="org-executive-kpis" aria-label="Metrik organisasi">
               <article className="org-executive-kpi">
-                <div><span>Total pendaftar</span><i className="primary">↗</i></div>
+                <div><span>Total pendaftar</span><i><span className="material-symbols-outlined" aria-hidden="true">trending_up</span></i></div>
                 <strong>{organizationSummary.applications}</strong>
                 <small>Akumulasi aplikasi event</small>
               </article>
               <article className="org-executive-kpi">
-                <div><span>Menunggu review</span><i className="amber">◷</i></div>
+                <div><span>Menunggu review</span><i><span className="material-symbols-outlined" aria-hidden="true">schedule</span></i></div>
                 <strong>{organizationSummary.pending}</strong>
                 <small>Perlu tindak lanjut</small>
               </article>
               <article className="org-executive-kpi">
-                <div><span>Peserta diterima</span><i className="green">✓</i></div>
+                <div><span>Peserta diterima</span><i><span className="material-symbols-outlined" aria-hidden="true">check_circle</span></i></div>
                 <strong>{organizationSummary.accepted}</strong>
                 <small>{acceptanceRate}% dari seluruh pendaftar</small>
               </article>
               <article className="org-executive-kpi">
-                <div><span>Event dipublikasi</span><i className="lavender">▣</i></div>
+                <div><span>Event dipublikasi</span><i><span className="material-symbols-outlined" aria-hidden="true">event</span></i></div>
                 <strong>{organizationSummary.events}</strong>
                 <small>{upcomingEvents.length} event mendatang</small>
               </article>
@@ -375,8 +371,8 @@ export default function Home() {
         <section className="admin-home-hero">
           <div>
             <span className="eyebrow">Ringkasan platform KOLABORIN</span>
-            <h1>Selamat datang, Admin</h1>
-            <p>Pantau aktivitas kampus dan tindak lanjuti moderasi yang masih menunggu.</p>
+            <h1>Moderasi &amp; Ikhtisar Platform</h1>
+            <p>Pantau aktivitas kampus dan tindak lanjuti antrean moderasi yang menunggu.</p>
           </div>
           <Link to="/admin" className="btn-primary">Buka panel admin</Link>
         </section>
@@ -438,19 +434,21 @@ export default function Home() {
           <div>
             <div className="home-greeting-tags">
               <span className="eyebrow">{homeData?.me?.faculty || user?.faculty || 'Kampus ITB'}</span>
-              <span className="home-live-pill"><span aria-hidden="true">●</span> Data kampus live</span>
+              <span className="home-live-pill">Data kampus live</span>
             </div>
-            <h1>Selamat datang, {firstName} 👋</h1>
+            <h1>Beranda Kampus · {firstName}</h1>
             <p>{homeData?.summary?.peopleStudying || 0} mahasiswa sedang belajar di {livePlaces.length} lokasi kampus.</p>
           </div>
         </div>
         <div className="home-quick-actions">
-          <Link to="/groups/new" className="btn-primary">＋ Buka study group</Link>
+          <Link to="/groups/new" className="btn-primary">
+            <span className="material-symbols-outlined" aria-hidden="true">add</span>
+            Buka study group
+          </Link>
           <Link to="/map" className="btn-secondary">Cari spot belajar</Link>
         </div>
       </section>
 
-      {/* Org Owner Section (If owns any organizations) */}
       {homeData?.orgs && homeData.orgs.length > 0 && (
         <div className="org-owner-banner" style={{ marginTop: '1.5rem' }}>
           {homeData.orgs.map((org) => (
@@ -458,27 +456,28 @@ export default function Home() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <div>
                   <h4 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    🏛️ {org.name}
+                    <span className="material-symbols-outlined" aria-hidden="true">domain</span>
+                    {org.name}
                     <span className={`status-badge status-${org.status}`}>
-                      {org.status.toUpperCase()}
+                      {org.status === 'pending' ? 'Menunggu' : 'Terverifikasi'}
                     </span>
                   </h4>
                   <p style={{ fontSize: '0.85rem', color: 'var(--muted)', marginTop: '0.25rem' }}>
                     {org.status === 'pending'
-                      ? '⚠️ Pending admin verification: you cannot publish events yet.'
-                      : '✅ Verified Organization: all publishing & collaboration features unlocked.'}
+                      ? 'Menunggu verifikasi admin sebelum dapat memublikasikan event.'
+                      : 'Organisasi terverifikasi: seluruh fitur publikasi dan kolaborasi aktif.'}
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   <Link to={`/orgs/${org.id}/manage`} className="btn-secondary" style={{ fontSize: '0.85rem', padding: '0.35rem 0.75rem' }}>
-                    Manage Organization
+                    Kelola Organisasi
                   </Link>
                 </div>
               </div>
               <div className="org-stats-row" style={{ marginTop: '0.75rem', display: 'flex', gap: '1.5rem', fontSize: '0.9rem' }}>
-                <span>📅 <strong>{org.publishedEvents}</strong> Published Events</span>
-                <span>📥 <strong>{org.pendingApplicants}</strong> Pending Applicants</span>
-                <span>🤝 <strong>{org.pendingCollab}</strong> Collab Requests</span>
+                <span><strong>{org.publishedEvents}</strong> Event terbit</span>
+                <span><strong>{org.pendingApplicants}</strong> Pendaftar menunggu</span>
+                <span><strong>{org.pendingCollab}</strong> Permintaan kolaborasi</span>
               </div>
             </div>
           ))}
@@ -498,17 +497,17 @@ export default function Home() {
 
       <div className="stats-grid home-stats-grid">
         <div className="stat-card">
-          <span className="stat-label">Total Points</span>
-          <span className="stat-val">⭐ {homeData?.me?.points ?? 0}</span>
+          <span className="stat-label">Total Poin</span>
+          <span className="stat-val">{homeData?.me?.points ?? 0}</span>
         </div>
         <div className="stat-card">
-          <span className="stat-label">Leaderboard Rank</span>
+          <span className="stat-label">Peringkat</span>
           <span className="stat-val">#{homeData?.me?.rank > 0 ? homeData.me.rank : '-'}</span>
         </div>
         <div className="stat-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="stat-label">Badge Progress ({bp.subject})</span>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>{bp.answers} / {bp.needed} answers</span>
+            <span className="stat-label">Progres Badge ({bp.subject})</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>{bp.answers} / {bp.needed} jawaban</span>
           </div>
           <div className="progress-bar" style={{ marginTop: '0.5rem' }}>
             <div
@@ -518,8 +517,8 @@ export default function Home() {
           </div>
           <span style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '0.25rem' }}>
             {bp.needed - bp.answers > 0
-              ? `${bp.needed - bp.answers} more answers to earn expert badge`
-              : 'Eligible for Expert Badge approval!'}
+              ? `${bp.needed - bp.answers} jawaban lagi untuk lencana ahli`
+              : 'Memenuhi syarat lencana ahli'}
           </span>
         </div>
       </div>
@@ -528,22 +527,20 @@ export default function Home() {
       <div className="map-preview-card home-map-preview">
         <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
           <div>
-            <h3>Live Campus Radar</h3>
+            <h3>Campus Radar</h3>
             <p style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>
               Pantau aktivitas belajar di sekitar kampus
             </p>
           </div>
           <Link to="/map" className="btn-secondary" style={{ fontSize: '0.85rem' }}>
-            Peta penuh ↗
+            Peta penuh →
           </Link>
         </div>
 
-        {/* Mini Map Container */}
         <div
           className="mini-map-box"
           style={{ cursor: 'pointer' }}
           onClick={(e) => {
-            // If click wasn't on a marker pin, navigate to full map
             if (!e.target.closest('.custom-map-marker')) {
               navigate('/map');
             }
@@ -562,7 +559,7 @@ export default function Home() {
           <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
             Pilih penanda untuk melihat detail dan study group
           </span>
-          <Link to="/map" style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 600 }}>
+          <Link to="/map" style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 500 }}>
             Buka peta →
           </Link>
         </div>
@@ -577,7 +574,7 @@ export default function Home() {
         </div>
         {!homeData?.myCommunities?.length ? (
           <div className="home-chat-empty">
-            <span aria-hidden="true">💬</span>
+            <span className="material-symbols-outlined" aria-hidden="true">forum</span>
             <p>Kamu belum bergabung dengan komunitas.</p>
             <Link to="/communities" className="btn-secondary">Jelajahi komunitas</Link>
           </div>
@@ -602,43 +599,40 @@ export default function Home() {
       </section>
       </div>
 
-      {/* 4. Card Grid: busiest locations, groups, events, communities, top 3 */}
       <div className="dashboard-grid" style={{ marginTop: '1.5rem' }}>
-        {/* Busiest places now */}
         <div className="dash-card">
           <div className="dash-card-header">
-            <h4>🔥 Busiest Spots Now</h4>
-            <Link to="/map">See all</Link>
+            <h4>Spot Teramai</h4>
+            <Link to="/map">Semua</Link>
           </div>
           {homeData?.busiestPlaces?.length === 0 ? (
-            <p className="empty-state">No active study places right now.</p>
+            <p className="empty-state">Belum ada spot belajar aktif saat ini.</p>
           ) : (
             <div className="dash-list">
               {homeData?.busiestPlaces?.map((place) => (
-                <div
+                <Link
+                  to={`/map?place=${place.id}`}
                   key={place.id}
                   className="dash-list-item clickable"
-                  onClick={() => navigate(`/map?place=${place.id}`)}
                 >
                   <div>
                     <strong>{place.name}</strong>
                     <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{place.short_description}</p>
                   </div>
-                  <span className="live-headcount-badge">● {place.active_people}</span>
-                </div>
+                  <span className="live-headcount-badge">{place.active_people}</span>
+                </Link>
               ))}
             </div>
           )}
         </div>
 
-        {/* Groups for you */}
         <div className="dash-card">
           <div className="dash-card-header">
-            <h4>👥 Groups for You</h4>
-            <Link to="/party">See all</Link>
+            <h4>Grup Belajar</h4>
+            <Link to="/party">Semua</Link>
           </div>
           {homeData?.recommendedGroups?.length === 0 ? (
-            <p className="empty-state">No upcoming groups. Create one in Open Party!</p>
+            <p className="empty-state">Belum ada grup belajar mendatang.</p>
           ) : (
             <div className="dash-list">
               {homeData?.recommendedGroups?.map((group) => (
@@ -647,11 +641,11 @@ export default function Home() {
                     <span className="tag-subject">{group.subject}</span>
                     <strong style={{ display: 'block', marginTop: '0.2rem' }}>{group.title}</strong>
                     <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-                      📍 {group.location_name} • {group.members}/{group.max_members} joined
+                      {group.location_name} · {group.members}/{group.max_members} anggota
                     </span>
                   </div>
                   <Link to={`/groups/${group.id}`} className="btn-secondary" style={{ fontSize: '0.8rem', padding: '0.35rem 0.65rem' }}>
-                    View
+                    Lihat
                   </Link>
                 </div>
               ))}
@@ -659,27 +653,26 @@ export default function Home() {
           )}
         </div>
 
-        {/* Upcoming events */}
         <div className="dash-card">
           <div className="dash-card-header">
-            <h4>📅 Upcoming Events</h4>
-            <Link to="/events">See all</Link>
+            <h4>Event Mendatang</h4>
+            <Link to="/events">Semua</Link>
           </div>
           {homeData?.upcomingEvents?.length === 0 ? (
-            <p className="empty-state">No published upcoming events yet.</p>
+            <p className="empty-state">Belum ada event mendatang.</p>
           ) : (
             <div className="dash-list">
               {homeData?.upcomingEvents?.map((evt) => (
                 <div key={evt.id} className="dash-list-item">
                   <div>
                     <strong>{evt.title}</strong>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>By {evt.org_name}</p>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>Oleh {evt.org_name}</p>
                     <span style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: 500 }}>
-                      🕒 {new Date(evt.start_at).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                      {new Date(evt.start_at).toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
                   <Link to={`/events/${evt.id}`} className="btn-secondary" style={{ fontSize: '0.8rem', padding: '0.35rem 0.65rem' }}>
-                    {evt.myStatus ? evt.myStatus.toUpperCase() : 'Apply'}
+                    {evt.myStatus ? evt.myStatus : 'Daftar'}
                   </Link>
                 </div>
               ))}
@@ -687,21 +680,20 @@ export default function Home() {
           )}
         </div>
 
-        {/* My communities */}
         <div className="dash-card">
           <div className="dash-card-header">
-            <h4>💬 My Communities</h4>
-            <Link to="/communities">See all</Link>
+            <h4>Komunitas Saya</h4>
+            <Link to="/communities">Semua</Link>
           </div>
           {homeData?.myCommunities?.length === 0 ? (
-            <p className="empty-state">You haven't joined any communities yet.</p>
+            <p className="empty-state">Kamu belum bergabung dengan komunitas.</p>
           ) : (
             <div className="dash-list">
               {homeData?.myCommunities?.map((c) => (
-                <div
+                <Link
+                  to={`/communities/${c.id}`}
                   key={c.id}
                   className="dash-list-item clickable"
-                  onClick={() => navigate(`/communities/${c.id}`)}
                 >
                   <div>
                     <strong>{c.name}</strong>
@@ -710,27 +702,26 @@ export default function Home() {
                         {c.lastMessage.author}: {c.lastMessage.content}
                       </p>
                     ) : (
-                      <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>No messages yet</p>
+                      <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>Belum ada pesan</p>
                     )}
                   </div>
                   <span style={{ fontSize: '0.8rem', color: 'var(--primary)' }}>Chat →</span>
-                </div>
+                </Link>
               ))}
             </div>
           )}
         </div>
 
-        {/* Top 3 This Week */}
         <div className="dash-card">
           <div className="dash-card-header">
-            <h4>🏆 Top Students</h4>
+            <h4>Peringkat Teratas</h4>
             <Link to="/leaderboard">Leaderboard</Link>
           </div>
           <div className="dash-list">
             {homeData?.top3?.map((st, idx) => (
               <div key={idx} className="dash-list-item">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <span style={{ fontWeight: 800, color: idx === 0 ? '#eab308' : idx === 1 ? '#94a3b8' : '#b45309' }}>
+                  <span style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: idx === 0 ? '#b45309' : 'var(--muted)' }}>
                     #{idx + 1}
                   </span>
                   <div>
@@ -738,8 +729,8 @@ export default function Home() {
                     <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--muted)' }}>{st.faculty}</span>
                   </div>
                 </div>
-                <span style={{ fontWeight: 700, color: 'var(--primary)' }}>
-                  ⭐ {st.total_points}
+                <span style={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums', color: 'var(--primary)' }}>
+                  {st.total_points} pts
                 </span>
               </div>
             ))}
